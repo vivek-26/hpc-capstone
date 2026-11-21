@@ -1,0 +1,55 @@
+{
+ "pod_id": "2vehn25g8xav8x",
+ "pod_type": "1xRTX4090",
+ "time_utc": "2026-11-21T16:02:38Z",
+ "image": "runpod/pytorch:2.1.0-cu1281-torch291-ubuntu2404",
+ "torch": "2.9.1+cu128",
+ "cuda": "12.8",
+ "nccl": "2.27.5",
+ "runpod_cpu_count": "21",
+ "runpod_mem_gb": "41",
+ "cpu_threads_detected": 17,
+ "cgroup_quota": 17.85,
+ "cgroup_source": "cgroup v1 /sys/fs/cgroup/cpu,cpuacct",
+ "devices": [
+  {
+   "name": "NVIDIA GeForce RTX 4090",
+   "matmul_tflops": {
+    "bf16": 162.56057205077605,
+    "fp16": 159.0497706832922,
+    "fp32": 54.524363494521495,
+    "tf32": 87.20639583080929
+   },
+   "hbm_copy_gbps": 918.9348734915137,
+   "host_gbps": {
+    "h2d": 22.899727922182073,
+    "d2h": 26.36979675842271
+   },
+   "under_load": {
+    "clocks.sm": "2430",
+    "clocks.max.sm": "3105",
+    "temperature.gpu": "64",
+    "power.draw": "471.54",
+    "power.limit": "450.00",
+    "pcie.link.gen.current": "4",
+    "pcie.link.gen.max": "4",
+    "pcie.link.gen.gpumax": "4",
+    "pcie.link.width.current": "16",
+    "pcie.link.width.max": "16",
+    "driver_version": "595.112.07"
+   },
+   "index": 0
+  }
+ ],
+ "matmul_tflops": {
+  "bf16": 162.56057205077605,
+  "fp16": 159.0497706832922,
+  "fp32": 54.524363494521495,
+  "tf32": 87.20639583080929
+ },
+ "acceptance": {
+  "require": "none",
+  "passed": true,
+  "problems": []
+ }
+}

@@ -1,0 +1,9 @@
+cgroup filesystem: tmpfs
+/sys/fs/cgroup/cpu,cpuacct/cpu.cfs_quota_us = 1785000
+/sys/fs/cgroup/cpu,cpuacct/cpu.cfs_period_us = 100000
+/sys/fs/cgroup/memory/memory.limit_in_bytes = 40999997440
+threads            17
+cgroup_quota       17.85
+cgroup_source      cgroup v1 /sys/fs/cgroup/cpu,cpuacct
+runpod_cpu_count   21
+affinity           128
