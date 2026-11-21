@@ -1,0 +1,43 @@
+[project]
+name = "hpc-capstone"
+version = "0.1.0"
+description = "Memory-efficient training of large neural networks: HPC capstone (IIT Bombay ePGD)"
+readme = "README.md"
+# Matches the Runpod image runpod/pytorch:2.1.0-cu1281-torch291-ubuntu2404 (Python 3.12.3)
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    # Same PyTorch version as the pod image. On the pod the image's CUDA build is used
+    # (see requirements-pod.txt); locally this resolves to the macOS CPU/MPS wheel.
+    "torch==2.9.1",
+    "transformers>=4.57,<5",
+    "numpy>=2.0",
+    "pyyaml>=6.0",
+    "pandas>=2.2",
+]
+
+[project.optional-dependencies]
+# Only needed on GPU pods (Linux + CUDA).
+gpu = [
+    "bitsandbytes>=0.48; sys_platform == 'linux'",
+]
+
+[dependency-groups]
+# Local (Mac) tooling: data preparation, analysis and plotting. Never installed on pods.
+dev = [
+    "datasets>=4.0",
+    "matplotlib>=3.9",
+    "pytest>=8.3",
+    "ruff>=0.8",
+]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+markers = ["slow: starts multi-process gloo jobs"]

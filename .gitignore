@@ -221,3 +221,36 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ---------------------------------------------------------------------------
+# hpc-capstone project
+# ---------------------------------------------------------------------------
+
+# Course materials (personal-use licence; not redistributed)
+lecture_notes/
+transcripts/
+capstone_project.png
+HPC Capstone Project*Submission*Evaluation Guidelines.docx
+
+# macOS
+.DS_Store
+
+# Tokenized datasets (rebuilt with common/prepare_data.py; kept on the Runpod global volume)
+data/
+
+# Bulky raw profiler output (nsys reports, full traces, memory snapshots).
+# Kept on the Runpod global volume; small representative copies live directly in E*/profiles/.
+**/profiles/raw/
+*.nsys-rep
+*.qdstrm
+*.sqlite
+
+# Per-run scratch output written on pods before copying to the volume
+scratch/
+
+# Commit marker written on pods by scripts/push_to_pod.sh
+.git_commit
+
+# GPU smoke-test outputs (smoke/run.sh); the configs and check script are committed
+smoke/results/
+smoke/profiles/
