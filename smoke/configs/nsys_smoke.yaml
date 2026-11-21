@@ -1,0 +1,8 @@
+experiment: smoke
+description: Nsight Systems capture + `nsys stats` CSVs on a tiny run (~1 min).
+nsys: true
+out_subdir: nsys
+base: {model: pythia-160m, precision: bf16_amp, seq_len: 2048, micro_batch: 1, warmup_steps: 3, measure_steps: 3,
+       telemetry: false, phase_memory: false}
+variants:
+  - {name: smoke_nsys}
