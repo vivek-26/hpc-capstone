@@ -1,0 +1,4 @@
+Filesystem                            Size  Used Avail Use% Mounted on
+overlay                                50G  1.7G   49G   4% /
+9e29d580-009e-42f9-8089-66821c8af1e8  1.0P     0  1.0P   0% /workspace
+shm                                    24G     0   24G   0% /dev/shm

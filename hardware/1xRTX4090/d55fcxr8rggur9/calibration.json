@@ -1,0 +1,64 @@
+{
+ "pod_id": "d55fcxr8rggur9",
+ "pod_type": "1xRTX4090",
+ "time_utc": "2026-11-21T16:51:19Z",
+ "image": "runpod/pytorch:2.1.0-cu1281-torch291-ubuntu2404",
+ "torch": "2.9.1+cu128",
+ "cuda": "12.8",
+ "nccl": "2.27.5",
+ "runpod_cpu_count": "16",
+ "runpod_mem_gb": "50",
+ "cpu_threads_detected": 13,
+ "cgroup_quota": 13.6,
+ "cgroup_source": "cgroup v2 cpu.max",
+ "devices": [
+  {
+   "name": "NVIDIA GeForce RTX 4090",
+   "matmul_tflops": {
+    "bf16": 165.62231949489882,
+    "fp16": 162.6807587568516,
+    "fp32": 54.177668565149794,
+    "tf32": 87.2797602765816
+   },
+   "hbm_copy_gbps": 920.1894233011232,
+   "host_gbps": {
+    "h2d": 6.240652898183608,
+    "d2h": 6.2737788334224405
+   },
+   "under_load": {
+    "clocks.sm": "2580",
+    "clocks.max.sm": "3105",
+    "temperature.gpu": "57",
+    "power.draw": "325.20",
+    "power.limit": "450.00",
+    "pcie.link.gen.current": "3",
+    "pcie.link.gen.max": "3",
+    "pcie.link.gen.gpumax": "4",
+    "pcie.link.width.current": "8",
+    "pcie.link.width.max": "16",
+    "driver_version": "595.112.07"
+   },
+   "index": 0
+  }
+ ],
+ "cpu": {
+  "python_loop_ns_per_iter": 125.99103298271075,
+  "cpu_mhz_median": 1000.0,
+  "cpu_mhz_min": 999.987,
+  "cpu_mhz_max": 3000.0,
+  "cpu_model": "Intel(R) Xeon(R) Gold 6133 CPU @ 2.50GHz",
+  "launch_us": 8.380367001518607,
+  "launch_incl_sync_us": 8.388767205178738
+ },
+ "matmul_tflops": {
+  "bf16": 165.62231949489882,
+  "fp16": 162.6807587568516,
+  "fp32": 54.177668565149794,
+  "tf32": 87.2797602765816
+ },
+ "acceptance": {
+  "require": "none",
+  "passed": true,
+  "problems": []
+ }
+}

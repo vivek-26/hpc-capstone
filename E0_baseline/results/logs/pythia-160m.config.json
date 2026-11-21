@@ -1,0 +1,20 @@
+{
+ "precision": "fp32",
+ "allow_tf32": false,
+ "checkpointing": "none",
+ "attention": "sdpa",
+ "optimizer": "adamw",
+ "seq_len": 2048,
+ "micro_batch": 1,
+ "warmup_steps": 10,
+ "measure_steps": 30,
+ "model": "pythia-160m",
+ "experiment": "E0_baseline",
+ "name": "pythia-160m",
+ "out_dir": "E0_baseline/results",
+ "profile_dir": "E0_baseline/profiles",
+ "tags": {
+  "variant": "pythia-160m",
+  "nproc": 1
+ }
+}

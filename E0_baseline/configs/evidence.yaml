@@ -1,0 +1,15 @@
+experiment: E0_baseline
+description: >
+  Evidence runs for the baseline (not used for timing): a CUDA memory snapshot of one FP32
+  training step (open the pickle at https://pytorch.org/memory_viz) and a torch.profiler trace.
+out_subdir: profiling
+base:
+  model: pythia-410m
+  precision: fp32
+  checkpointing: none
+  seq_len: 2048
+  micro_batch: 1
+  phase_memory: false
+variants:
+  - {name: snapshot_410m, memory_snapshot: true, snapshot_steps: 3, warmup_steps: 0, measure_steps: 3}
+  - {name: profile_410m, torch_profile: true, warmup_steps: 0, measure_steps: 6}
