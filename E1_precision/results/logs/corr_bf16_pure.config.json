@@ -1,0 +1,19 @@
+{
+ "model": "pythia-160m",
+ "checkpointing": "none",
+ "seq_len": 2048,
+ "micro_batch": 4,
+ "warmup_steps": 0,
+ "measure_steps": 200,
+ "record_grad_norm": true,
+ "phase_memory": false,
+ "precision": "bf16_pure",
+ "experiment": "E1_precision",
+ "name": "corr_bf16_pure",
+ "out_dir": "E1_precision/results",
+ "profile_dir": "E1_precision/profiles",
+ "tags": {
+  "variant": "corr_bf16_pure",
+  "nproc": 1
+ }
+}

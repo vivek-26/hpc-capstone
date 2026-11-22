@@ -1,0 +1,19 @@
+experiment: E1_precision
+description: >
+  Correctness: does each precision mode train like FP32? Pythia-160M, fixed seed and
+  identical batches, 200 steps, loss and gradient norm recorded every step. ~2 min per run.
+base:
+  model: pythia-160m
+  checkpointing: none
+  seq_len: 2048
+  micro_batch: 4
+  warmup_steps: 0
+  measure_steps: 200
+  record_grad_norm: true
+  phase_memory: false
+variants:
+  - {name: corr_fp32, precision: fp32}
+  - {name: corr_fp16_amp, precision: fp16_amp}
+  - {name: corr_bf16_amp, precision: bf16_amp}
+  - {name: corr_bf16_master, precision: bf16_master}
+  - {name: corr_bf16_pure, precision: bf16_pure}

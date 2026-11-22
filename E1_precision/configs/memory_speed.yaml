@@ -1,0 +1,21 @@
+experiment: E1_precision
+description: >
+  What does each precision mode save, and what does it cost? Pythia-410M and 1B, seq 2048,
+  micro-batch 1, no checkpointing. Prediction: AMP leaves model state at 16 B/param (it saves
+  activations and buys Tensor Core speed); bf16_master is also 16 (+4 transient at the step);
+  only bf16_pure halves model state (8 B/param).
+base:
+  checkpointing: none
+  seq_len: 2048
+  micro_batch: 1
+  warmup_steps: 10
+  measure_steps: 30
+variants:
+  - {name: fp32, precision: fp32, allow_tf32: false}
+  - {name: fp32_tf32, precision: fp32, allow_tf32: true}
+  - {name: fp16_amp, precision: fp16_amp}
+  - {name: bf16_amp, precision: bf16_amp}
+  - {name: bf16_master, precision: bf16_master}
+  - {name: bf16_pure, precision: bf16_pure}
+grid:
+  model: [pythia-410m, pythia-1b]

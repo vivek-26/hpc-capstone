@@ -1,0 +1,23 @@
+experiment: E1_precision
+description: >
+  Where does the time go in each precision mode? torch.profiler traces (wait 1, warmup 2,
+  active 3) of Pythia-410M, summarised on the pod by common/profile_analysis.py: GPU time per
+  kernel category and phase, and the operator roofline. Evidence for "BF16 is < 2x faster
+  because LayerNorm, elementwise ops and Adam are memory-bound". Not used for timing.
+out_subdir: profiling
+base:
+  model: pythia-410m
+  checkpointing: none
+  seq_len: 2048
+  micro_batch: 1
+  warmup_steps: 0
+  measure_steps: 6
+  torch_profile: true
+  phase_memory: false
+variants:
+  - {name: prof_fp32, precision: fp32, allow_tf32: false}
+  - {name: prof_fp32_tf32, precision: fp32, allow_tf32: true}
+  - {name: prof_fp16_amp, precision: fp16_amp}
+  - {name: prof_bf16_amp, precision: bf16_amp}
+  - {name: prof_bf16_master, precision: bf16_master}
+  - {name: prof_bf16_pure, precision: bf16_pure}

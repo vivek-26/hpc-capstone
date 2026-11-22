@@ -1,0 +1,18 @@
+{
+ "checkpointing": "none",
+ "seq_len": 2048,
+ "micro_batch": 1,
+ "warmup_steps": 10,
+ "measure_steps": 30,
+ "precision": "bf16_amp",
+ "model": "pythia-1b",
+ "experiment": "E1_precision",
+ "name": "bf16_amp_model1b",
+ "out_dir": "E1_precision/results",
+ "profile_dir": "E1_precision/profiles",
+ "tags": {
+  "variant": "bf16_amp",
+  "nproc": 1,
+  "grid_model": "pythia-1b"
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "model": "pythia-410m",
+ "checkpointing": "none",
+ "seq_len": 2048,
+ "micro_batch": 1,
+ "warmup_steps": 0,
+ "measure_steps": 6,
+ "torch_profile": true,
+ "phase_memory": false,
+ "precision": "bf16_master",
+ "experiment": "E1_precision",
+ "name": "prof_bf16_master",
+ "out_dir": "E1_precision/results/profiling",
+ "profile_dir": "E1_precision/profiles",
+ "tags": {
+  "variant": "prof_bf16_master",
+  "nproc": 1
+ }
+}

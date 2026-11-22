@@ -1,0 +1,19 @@
+{
+ "model": "pythia-160m",
+ "checkpointing": "none",
+ "seq_len": 2048,
+ "micro_batch": 4,
+ "warmup_steps": 0,
+ "measure_steps": 1000,
+ "record_grad_norm": true,
+ "phase_memory": false,
+ "precision": "fp32",
+ "experiment": "E1_precision",
+ "name": "drift_fp32",
+ "out_dir": "E1_precision/results",
+ "profile_dir": "E1_precision/profiles",
+ "tags": {
+  "variant": "drift_fp32",
+  "nproc": 1
+ }
+}
