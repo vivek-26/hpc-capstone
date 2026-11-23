@@ -1,0 +1,18 @@
+{
+ "model": "pythia-1b",
+ "precision": "bf16_amp",
+ "seq_len": 2048,
+ "warmup_steps": 10,
+ "measure_steps": 30,
+ "checkpointing": "none",
+ "experiment": "E2_checkpointing",
+ "name": "max_none__probe_micro_batch2",
+ "out_dir": "E2_checkpointing/results/probes",
+ "profile_dir": "E2_checkpointing/profiles",
+ "tags": {
+  "variant": "max_none",
+  "nproc": 1
+ },
+ "micro_batch": 2,
+ "probe": true
+}

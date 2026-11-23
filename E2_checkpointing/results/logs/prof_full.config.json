@@ -1,0 +1,19 @@
+{
+ "model": "pythia-1b",
+ "precision": "bf16_amp",
+ "seq_len": 2048,
+ "micro_batch": 1,
+ "warmup_steps": 0,
+ "measure_steps": 6,
+ "torch_profile": true,
+ "phase_memory": false,
+ "checkpointing": "full",
+ "experiment": "E2_checkpointing",
+ "name": "prof_full",
+ "out_dir": "E2_checkpointing/results/profiling",
+ "profile_dir": "E2_checkpointing/profiles",
+ "tags": {
+  "variant": "prof_full",
+  "nproc": 1
+ }
+}

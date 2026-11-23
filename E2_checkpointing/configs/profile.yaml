@@ -1,0 +1,20 @@
+experiment: E2_checkpointing
+description: >
+  Where does recomputation show up? torch.profiler traces of Pythia-1B (BF16 AMP, micro-batch 1)
+  per checkpointing variant. With checkpointing, forward-pass kernels (GEMMs, attention) are
+  launched again inside the backward phase; the phase x category breakdown makes that extra
+  forward visible and measurable. Not used for timing.
+out_subdir: profiling
+base:
+  model: pythia-1b
+  precision: bf16_amp
+  seq_len: 2048
+  micro_batch: 1
+  warmup_steps: 0
+  measure_steps: 6
+  torch_profile: true
+  phase_memory: false
+variants:
+  - {name: prof_none, checkpointing: none}
+  - {name: prof_attn, checkpointing: attn}
+  - {name: prof_full, checkpointing: full}

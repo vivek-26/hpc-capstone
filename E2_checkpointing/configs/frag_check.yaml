@@ -1,0 +1,27 @@
+experiment: E2_checkpointing
+description: >
+  Allocator checks for E2, run at the start of the E3 session (the E2 fragmentation OOMs and the every2 @ mb 4 check; see the E2 and E3 READMEs).
+  E2's two "expandable_segments" runs (results/extra/frag_every{2,4}_mb3_expandable.json) set
+  PYTORCH_ALLOC_CONF, which torch 2.9.1 ignores for expandable_segments: they ran on the default
+  allocator. So "every4 @ mb 3 OOMed at step 3 from fragmentation and ran with expandable_segments"
+  is unverified. These runs apply the setting through the harness (alloc_conf, verified from the
+  live segments):
+  - frag_every4_mb3_default: E2's max_every4__max again on the default allocator (does it OOM?);
+  - frag_every4_mb3_xs: the same with expandable_segments really on;
+  - frag_every2_mb4_xs: every2 @ mb 4, predicted 23.75 GB, OOMed in E2's sweep and probe with
+    2.36 GiB free in pieces: fragmentation (fits with expandable_segments) or model error?
+  Results go to E2_checkpointing/results/extra/.
+out_subdir: extra
+base:
+  model: pythia-1b
+  precision: bf16_amp
+  seq_len: 2048
+  warmup_steps: 10
+  measure_steps: 30
+variants:
+  - {name: frag_every4_mb3_default, checkpointing: every_k, ckpt_every: 4, micro_batch: 3,
+     tags: {compare_to: max_every4__max}}
+  - {name: frag_every4_mb3_xs, checkpointing: every_k, ckpt_every: 4, micro_batch: 3,
+     alloc_conf: "expandable_segments:True", tags: {compare_to: max_every4__max}}
+  - {name: frag_every2_mb4_xs, checkpointing: every_k, ckpt_every: 2, micro_batch: 4,
+     alloc_conf: "expandable_segments:True", tags: {compare_to: every2_mb4}}

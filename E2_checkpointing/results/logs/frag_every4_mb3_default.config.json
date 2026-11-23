@@ -1,0 +1,19 @@
+{
+ "model": "pythia-1b",
+ "precision": "bf16_amp",
+ "seq_len": 2048,
+ "warmup_steps": 10,
+ "measure_steps": 30,
+ "checkpointing": "every_k",
+ "ckpt_every": 4,
+ "micro_batch": 3,
+ "tags": {
+  "compare_to": "max_every4__max",
+  "variant": "frag_every4_mb3_default",
+  "nproc": 1
+ },
+ "experiment": "E2_checkpointing",
+ "name": "frag_every4_mb3_default",
+ "out_dir": "E2_checkpointing/results/extra",
+ "profile_dir": "E2_checkpointing/profiles"
+}

@@ -1,0 +1,21 @@
+{
+ "model": "pythia-1b",
+ "precision": "bf16_amp",
+ "seq_len": 2048,
+ "warmup_steps": 10,
+ "measure_steps": 30,
+ "alloc_conf": "expandable_segments:True",
+ "checkpointing": "every_k",
+ "ckpt_every": 2,
+ "micro_batch": 4,
+ "tags": {
+  "variant": "frag_every2_mb4_expandable",
+  "alloc_conf": "expandable_segments:True",
+  "compare_to": "every2_mb4",
+  "nproc": 1
+ },
+ "experiment": "E2_checkpointing",
+ "name": "frag_every2_mb4_expandable",
+ "out_dir": "E2_checkpointing/results/extra",
+ "profile_dir": "E2_checkpointing/profiles"
+}

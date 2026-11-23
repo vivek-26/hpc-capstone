@@ -1,0 +1,19 @@
+{
+ "model": "pythia-160m",
+ "precision": "fp32",
+ "seq_len": 2048,
+ "micro_batch": 2,
+ "warmup_steps": 0,
+ "measure_steps": 10,
+ "record_grad_norm": true,
+ "phase_memory": false,
+ "checkpointing": "attn",
+ "experiment": "E2_checkpointing",
+ "name": "corr_attn",
+ "out_dir": "E2_checkpointing/results",
+ "profile_dir": "E2_checkpointing/profiles",
+ "tags": {
+  "variant": "corr_attn",
+  "nproc": 1
+ }
+}

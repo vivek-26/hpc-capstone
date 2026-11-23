@@ -1,0 +1,19 @@
+experiment: E2_checkpointing
+description: >
+  Short-run validation for the single-GPU experiments (do short runs give the same answer as long ones, and does the GPU heat up?): the same
+  configurations as two short runs of sweep.yaml (10 warm-up + 30 measured steps), run for
+  ~4-5 minutes instead. If step time and peak memory over the long run match the short run, and
+  the GPU clock and temperature (nvidia-smi sampled during the run) stay flat, the short-run
+  method holds. compare_to names the short run each long run is checked against.
+out_subdir: validation
+run_timeout_s: 1800
+base:
+  model: pythia-1b
+  precision: bf16_amp
+  seq_len: 2048
+  micro_batch: 1
+  warmup_steps: 10
+  measure_steps: 1500
+variants:
+  - {name: validate_none_mb1, checkpointing: none, tags: {compare_to: none_mb1}}
+  - {name: validate_full_mb1, checkpointing: full, tags: {compare_to: full_mb1}}

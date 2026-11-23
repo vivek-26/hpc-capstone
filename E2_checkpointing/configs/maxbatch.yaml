@@ -1,0 +1,21 @@
+experiment: E2_checkpointing
+description: >
+  Largest micro-batch that fits on one 24 GB GPU per checkpointing variant (binary search with
+  2-step probes), then a full measurement at that micro-batch: does freed memory turn into
+  throughput (the 19% -> 41% MFU case study, Week 5g p.96)?
+base:
+  model: pythia-1b
+  precision: bf16_amp
+  seq_len: 2048
+  warmup_steps: 10
+  measure_steps: 30
+variants:
+  - {name: max_none, checkpointing: none}
+  - {name: max_attn, checkpointing: attn}
+  - {name: max_every4, checkpointing: every_k, ckpt_every: 4}
+  - {name: max_every2, checkpointing: every_k, ckpt_every: 2}
+  - {name: max_full, checkpointing: full}
+search:
+  param: micro_batch
+  values: [1, 2, 3, 4, 6, 8, 12, 16, 24, 32]
+  then_benchmark: true

@@ -1,0 +1,20 @@
+experiment: E2_checkpointing
+description: >
+  How much memory does recomputation buy, and at what throughput cost? Pythia-1B, BF16 AMP,
+  seq 2048. Variants checkpoint nothing, only attention, every 4th / 2nd block, or every block.
+  Prediction: full checkpointing costs ~+1 forward pass (HFU/MFU ~ 8N/6N, ~25-33% slower) and
+  leaves ~2·s·b·h bytes per layer; selective variants sit in between.
+base:
+  model: pythia-1b
+  precision: bf16_amp
+  seq_len: 2048
+  warmup_steps: 10
+  measure_steps: 30
+variants:
+  - {name: none, checkpointing: none}
+  - {name: attn, checkpointing: attn}
+  - {name: every4, checkpointing: every_k, ckpt_every: 4}
+  - {name: every2, checkpointing: every_k, ckpt_every: 2}
+  - {name: full, checkpointing: full}
+grid:
+  micro_batch: [1, 2, 4]

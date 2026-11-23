@@ -1,0 +1,20 @@
+{
+ "model": "pythia-1b",
+ "precision": "bf16_amp",
+ "seq_len": 2048,
+ "micro_batch": 1,
+ "warmup_steps": 5,
+ "measure_steps": 5,
+ "phase_memory": false,
+ "telemetry": false,
+ "checkpointing": "full",
+ "experiment": "E2_checkpointing",
+ "name": "nsys_full",
+ "out_dir": "E2_checkpointing/results/nsys",
+ "profile_dir": "E2_checkpointing/profiles",
+ "tags": {
+  "variant": "nsys_full",
+  "nproc": 1
+ },
+ "nsys_capture": true
+}

@@ -1,0 +1,22 @@
+experiment: E2_checkpointing
+description: >
+  Checkpointing only recomputes the same math, so losses and gradient norms must match the
+  un-checkpointed run (FP32 for an exact comparison). Pythia-160M, 10 steps, identical batches.
+  corr_none_repeat runs the reference again: FP32 attention uses SDPA's memory-efficient kernel,
+  whose backward is not deterministic, so two identical runs can differ slightly. That difference
+  is the noise floor: checkpointing is "exact" if its differences are no larger.
+base:
+  model: pythia-160m
+  precision: fp32
+  seq_len: 2048
+  micro_batch: 2
+  warmup_steps: 0
+  measure_steps: 10
+  record_grad_norm: true
+  phase_memory: false
+variants:
+  - {name: corr_none, checkpointing: none}
+  - {name: corr_none_repeat, checkpointing: none}
+  - {name: corr_attn, checkpointing: attn}
+  - {name: corr_every2, checkpointing: every_k, ckpt_every: 2}
+  - {name: corr_full, checkpointing: full}

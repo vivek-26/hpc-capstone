@@ -1,0 +1,17 @@
+{
+ "model": "pythia-1b",
+ "precision": "bf16_amp",
+ "seq_len": 2048,
+ "warmup_steps": 10,
+ "measure_steps": 30,
+ "checkpointing": "attn",
+ "experiment": "E2_checkpointing",
+ "name": "max_attn__max",
+ "out_dir": "E2_checkpointing/results",
+ "profile_dir": "E2_checkpointing/profiles",
+ "tags": {
+  "variant": "max_attn",
+  "nproc": 1
+ },
+ "micro_batch": 3
+}
