@@ -1,0 +1,22 @@
+experiment: E3_grad_accumulation
+description: >
+  Same math, different micro-batch: torch.profiler traces of Pythia-1B (BF16 AMP, full
+  checkpointing) at a global batch of 6 sequences split as 1x6 and 6x1 (6 is the largest
+  micro-batch that fits without accumulation, E2; 8x1 is predicted at 24.96 GB and OOMed in E2).
+  The operator roofline shows the GEMMs moving up in arithmetic intensity (and achieved TFLOP/s)
+  as the micro-batch grows; the phase breakdown shows the optimizer step amortised over the same
+  tokens either way, and the per-micro-batch launch overhead paid 6 times at 1x6. Not for timing.
+out_subdir: profiling
+base:
+  model: pythia-1b
+  precision: bf16_amp
+  checkpointing: full
+  seq_len: 2048
+  global_batch_seqs: 6
+  warmup_steps: 0
+  measure_steps: 6
+  torch_profile: true
+  phase_memory: false
+variants:
+  - {name: prof_mb1, micro_batch: 1}
+  - {name: prof_mb6, micro_batch: 6}

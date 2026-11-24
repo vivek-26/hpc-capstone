@@ -1,0 +1,19 @@
+{
+ "model": "pythia-1b",
+ "precision": "bf16_amp",
+ "seq_len": 2048,
+ "global_batch_seqs": 24,
+ "warmup_steps": 3,
+ "measure_steps": 20,
+ "checkpointing": "full",
+ "micro_batch": 1,
+ "experiment": "E3_grad_accumulation",
+ "name": "ckpt_full_mb1",
+ "out_dir": "E3_grad_accumulation/results",
+ "profile_dir": "E3_grad_accumulation/profiles",
+ "tags": {
+  "variant": "ckpt_full",
+  "nproc": 1,
+  "grid_micro_batch": 1
+ }
+}

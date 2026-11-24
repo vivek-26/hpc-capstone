@@ -1,0 +1,21 @@
+experiment: E3_grad_accumulation
+description: >
+  Accumulating k micro-batches must equal one batch of k (same sequences: common/data.py), up to
+  floating-point summation order. Pythia-160M, FP32, global batch 8, 10 steps.
+  corr_mb8_ga1_repeat repeats the reference exactly: FP32 memory-efficient attention's backward is
+  not deterministic (E2's noise floor: 9.5e-7), so differences at that level are not caused by
+  accumulation. Peak for 8x1 predicted at 22.1 GB (FP32 activations + logits of 8 sequences).
+base:
+  model: pythia-160m
+  precision: fp32
+  seq_len: 2048
+  global_batch_seqs: 8
+  warmup_steps: 0
+  measure_steps: 10
+  record_grad_norm: true
+  phase_memory: false
+variants:
+  - {name: corr_mb8_ga1, micro_batch: 8}
+  - {name: corr_mb8_ga1_repeat, micro_batch: 8}
+  - {name: corr_mb2_ga4, micro_batch: 2}
+  - {name: corr_mb1_ga8, micro_batch: 1}

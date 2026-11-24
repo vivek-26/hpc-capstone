@@ -1,0 +1,18 @@
+experiment: E3_grad_accumulation
+description: >
+  Control: the same micro-batches as sweep.yaml with no accumulation (one micro-batch per
+  optimizer step, global batch = micro-batch), on the same pod. Measures what accumulation itself
+  costs: memory (the 4 B/param of gradients alive under micro-batches 2..k) and the
+  optimizer step, which accumulation amortises over k micro-batches (E2: foreach AdamW = 42% of
+  the micro-batch-1 kernel time). Predicted peaks: full 20.24 GB at micro-batch 1, 2 and 4 (the
+  AdamW step sets it), none 20.24 / 21.41 GB at 1 / 2. Same run length as E2 (10 + 30 steps), so
+  these also repeat E2's none_mb1/2 and full_mb1/2 on a new pod.
+base:
+  model: pythia-1b
+  precision: bf16_amp
+  seq_len: 2048
+  warmup_steps: 10
+  measure_steps: 30
+variants:
+  - {name: noacc_full, checkpointing: full, grid: {micro_batch: [1, 2, 4]}}
+  - {name: noacc_none, checkpointing: none, grid: {micro_batch: [1, 2]}}

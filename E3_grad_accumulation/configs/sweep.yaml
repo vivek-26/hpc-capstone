@@ -1,0 +1,32 @@
+experiment: E3_grad_accumulation
+description: >
+  Does gradient accumulation give "free" large batches? Fixed global batch of 24 sequences
+  (49k tokens) per optimizer step, split as micro-batch x accumulation = 1x24, 2x12, 3x8, 4x6,
+  6x4 (24 is divisible by the micro-batches E2 showed fit: 1-3 without and up to 6 with full
+  checkpointing). Prediction (common/memory_model.py, README section 2): under accumulation the
+  gradients (4 B/param = 4.04 GB) stay alive through every micro-batch after the first, so peak
+  memory follows the micro-batch *plus* a fixed 4 GB step: full checkpointing fits up to
+  micro-batch 4 (23.49 GB, near the limit), not 6 as in E2; no checkpointing fits micro-batch 1
+  only (2x12: 25.45 GB, OOM), where E2 fitted 2 without accumulation. Throughput rises with the
+  micro-batch (GEMMs move up the roofline) until memory runs out. noaccum.yaml is the same
+  micro-batches without accumulation.
+  No expandable_segments (as in E2), except ckpt_full_xs: micro-batch 4 is 1.2 GB below the
+  ~24.7 GB OOM point, where E2 hit fragmentation; if ckpt_full_mb4 OOMs, ckpt_full_xs_mb4 tells
+  fragmentation from model error, and if both run it is a same-pod speed control for the allocator
+  setting. ckpt_full_xs_mb3 is the speed control for the allocator setting (vs ckpt_full_mb3).
+  Steps: 3 warm-up + 20 measured optimizer steps; each step is 24 micro-batches, so the median
+  of 20 steps averages 480 forward/backward passes (the protocol asks for >= 30 steps of a
+  single-micro-batch step).
+base:
+  model: pythia-1b
+  precision: bf16_amp
+  seq_len: 2048
+  global_batch_seqs: 24
+  warmup_steps: 3
+  measure_steps: 20
+variants:
+  - {name: ckpt_full, checkpointing: full, grid: {micro_batch: [1, 2, 3, 4, 6]}}
+  - {name: no_ckpt, checkpointing: none, grid: {micro_batch: [1, 2]}}
+  - {name: ckpt_full_xs, checkpointing: full, alloc_conf: "expandable_segments:True",
+     tags: {alloc_conf: "expandable_segments:True"},
+     grid: {micro_batch: [3, 4]}}   # mb 3: same-pod speed control vs ckpt_full_mb3 (default allocator)

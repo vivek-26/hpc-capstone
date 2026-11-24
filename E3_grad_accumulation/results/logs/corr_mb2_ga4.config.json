@@ -1,0 +1,19 @@
+{
+ "model": "pythia-160m",
+ "precision": "fp32",
+ "seq_len": 2048,
+ "global_batch_seqs": 8,
+ "warmup_steps": 0,
+ "measure_steps": 10,
+ "record_grad_norm": true,
+ "phase_memory": false,
+ "micro_batch": 2,
+ "experiment": "E3_grad_accumulation",
+ "name": "corr_mb2_ga4",
+ "out_dir": "E3_grad_accumulation/results",
+ "profile_dir": "E3_grad_accumulation/profiles",
+ "tags": {
+  "variant": "corr_mb2_ga4",
+  "nproc": 1
+ }
+}
