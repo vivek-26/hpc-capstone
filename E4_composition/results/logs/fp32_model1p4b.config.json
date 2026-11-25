@@ -1,0 +1,20 @@
+{
+ "seq_len": 2048,
+ "micro_batch": 1,
+ "warmup_steps": 10,
+ "measure_steps": 30,
+ "alloc_conf": "expandable_segments:True",
+ "tags": {
+  "set": "gb1",
+  "variant": "fp32",
+  "nproc": 1,
+  "grid_model": "pythia-1.4b"
+ },
+ "precision": "fp32",
+ "checkpointing": "none",
+ "model": "pythia-1.4b",
+ "experiment": "E4_composition",
+ "name": "fp32_model1p4b",
+ "out_dir": "E4_composition/results",
+ "profile_dir": "E4_composition/profiles"
+}

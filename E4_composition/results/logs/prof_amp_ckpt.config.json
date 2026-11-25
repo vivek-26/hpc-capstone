@@ -1,0 +1,20 @@
+{
+ "model": "pythia-1b",
+ "seq_len": 2048,
+ "micro_batch": 1,
+ "checkpointing": "full",
+ "warmup_steps": 0,
+ "measure_steps": 6,
+ "torch_profile": true,
+ "phase_memory": false,
+ "alloc_conf": "expandable_segments:True",
+ "precision": "bf16_amp",
+ "experiment": "E4_composition",
+ "name": "prof_amp_ckpt",
+ "out_dir": "E4_composition/results/profiling",
+ "profile_dir": "E4_composition/profiles",
+ "tags": {
+  "variant": "prof_amp_ckpt",
+  "nproc": 1
+ }
+}

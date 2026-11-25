@@ -1,0 +1,22 @@
+{
+ "seq_len": 2048,
+ "micro_batch": 1,
+ "global_batch_seqs": 24,
+ "warmup_steps": 2,
+ "measure_steps": 8,
+ "alloc_conf": "expandable_segments:True",
+ "tags": {
+  "set": "gb24",
+  "variant": "gb24_amp_ckpt_8bit",
+  "nproc": 1,
+  "grid_model": "pythia-1b"
+ },
+ "precision": "bf16_amp",
+ "checkpointing": "full",
+ "optimizer": "adamw8bit",
+ "model": "pythia-1b",
+ "experiment": "E4_composition",
+ "name": "gb24_amp_ckpt_8bit_model1b",
+ "out_dir": "E4_composition/results",
+ "profile_dir": "E4_composition/profiles"
+}

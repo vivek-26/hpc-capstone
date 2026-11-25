@@ -1,0 +1,47 @@
+experiment: E4_composition
+description: >
+  What each combination costs in memory, and the largest model it trains, with no gradient
+  accumulation (global batch = micro-batch = 1 sequence of 2048 tokens), on Pythia-1B -> 6.9B.
+  Each combination's grid runs up to and including the first rung the memory model predicts to
+  OOM (README section 2), so the ladder ("max trainable model: before -> after") comes from full
+  40-step runs: the largest model that ran and the next one that ran out of memory. This
+  replaces the old binary search with 2-step probes (near-limit runs can OOM late; E2).
+  Combinations: precision (fp32 / bf16_amp / bf16_master / bf16_pure) x checkpointing
+  (none / full) x optimizer (foreach AdamW = PyTorch's default / fused AdamW / 8-bit AdamW).
+  Foreach rows are the E0-E3 setup; fused AdamW removes the 4 B/param optimizer-step temporary
+  that set the peak in E0-E3. Throughput here is at micro-batch 1 without
+  accumulation, where the optimizer step is ~40% of a 1B step: compare speed in throughput.yaml.
+  All E4 runs use expandable_segments (E3 finding: no speed cost), so OOM boundaries reflect memory,
+  not fragmentation.
+base:
+  seq_len: 2048
+  micro_batch: 1
+  warmup_steps: 10
+  measure_steps: 30
+  alloc_conf: "expandable_segments:True"
+  tags: {set: gb1}
+variants:
+  # "before": E0-E3 setups (foreach AdamW)
+  - {name: fp32, precision: fp32, checkpointing: none, grid: {model: [pythia-1b, pythia-1.4b]}}
+  - {name: amp, precision: bf16_amp, checkpointing: none, grid: {model: [pythia-1b, pythia-1.4b]}}
+  - {name: amp_ckpt, precision: bf16_amp, checkpointing: full, grid: {model: [pythia-1b, pythia-1.4b]}}
+  - {name: pure_ckpt, precision: bf16_pure, checkpointing: full,
+     grid: {model: [pythia-1b, pythia-1.4b, pythia-2.8b]}}
+  # fused AdamW
+  - {name: amp_fused, precision: bf16_amp, checkpointing: none, fused_adam: true,
+     grid: {model: [pythia-1b, pythia-1.4b, pythia-2.8b]}}
+  - {name: amp_ckpt_fused, precision: bf16_amp, checkpointing: full, fused_adam: true,
+     grid: {model: [pythia-1b, pythia-1.4b, pythia-2.8b]}}
+  - {name: master_ckpt_fused, precision: bf16_master, checkpointing: full, fused_adam: true,
+     grid: {model: [pythia-1b, pythia-1.4b]}}
+  - {name: pure_fused, precision: bf16_pure, checkpointing: none, fused_adam: true,
+     grid: {model: [pythia-1b, pythia-1.4b, pythia-2.8b, pythia-6.9b]}}
+  - {name: pure_ckpt_fused, precision: bf16_pure, checkpointing: full, fused_adam: true,
+     grid: {model: [pythia-1b, pythia-1.4b, pythia-2.8b, pythia-6.9b]}}
+  # 8-bit AdamW (bitsandbytes)
+  - {name: amp_ckpt_8bit, precision: bf16_amp, checkpointing: full, optimizer: adamw8bit,
+     grid: {model: [pythia-1b, pythia-1.4b, pythia-2.8b]}}
+  - {name: pure_8bit, precision: bf16_pure, checkpointing: none, optimizer: adamw8bit,
+     grid: {model: [pythia-1b, pythia-1.4b, pythia-2.8b, pythia-6.9b]}}
+  - {name: pure_ckpt_8bit, precision: bf16_pure, checkpointing: full, optimizer: adamw8bit,
+     grid: {model: [pythia-1b, pythia-1.4b, pythia-2.8b, pythia-6.9b]}}

@@ -1,0 +1,21 @@
+{
+ "seq_len": 2048,
+ "micro_batch": 1,
+ "warmup_steps": 10,
+ "measure_steps": 30,
+ "alloc_conf": "expandable_segments:True",
+ "tags": {
+  "set": "gb1",
+  "variant": "amp_ckpt_8bit",
+  "nproc": 1,
+  "grid_model": "pythia-2.8b"
+ },
+ "precision": "bf16_amp",
+ "checkpointing": "full",
+ "optimizer": "adamw8bit",
+ "model": "pythia-2.8b",
+ "experiment": "E4_composition",
+ "name": "amp_ckpt_8bit_model2p8b",
+ "out_dir": "E4_composition/results",
+ "profile_dir": "E4_composition/profiles"
+}

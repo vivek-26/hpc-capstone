@@ -1,0 +1,24 @@
+experiment: E4_composition
+description: >
+  Where the optimizer variants spend their time: torch.profiler traces of Pythia-1B (micro-batch
+  1, no accumulation, full checkpointing) with foreach AdamW (E2's 80.5 ms optimizer phase),
+  fused AdamW, 8-bit AdamW, and pure BF16 with fused AdamW. Predicted optimizer phase (README
+  section 2, memory-bound lower bounds at 920 GB/s): foreach 80.5 ms measured; fused >= 31 ms
+  (28 B/param); 8-bit >= 18 ms (16 B/param); pure BF16 fused >= 15 ms (14 B/param).
+  Not used for timing.
+out_subdir: profiling
+base:
+  model: pythia-1b
+  seq_len: 2048
+  micro_batch: 1
+  checkpointing: full
+  warmup_steps: 0
+  measure_steps: 6
+  torch_profile: true
+  phase_memory: false
+  alloc_conf: "expandable_segments:True"
+variants:
+  - {name: prof_amp_ckpt, precision: bf16_amp}
+  - {name: prof_amp_ckpt_fused, precision: bf16_amp, fused_adam: true}
+  - {name: prof_amp_ckpt_8bit, precision: bf16_amp, optimizer: adamw8bit}
+  - {name: prof_pure_ckpt_fused, precision: bf16_pure, fused_adam: true}

@@ -1,0 +1,262 @@
+{
+ "config": {
+  "experiment": "E4_composition",
+  "name": "pure_ckpt_8bit_model6p9b",
+  "out_dir": "E4_composition/results",
+  "profile_dir": "E4_composition/profiles",
+  "tags": {
+   "set": "gb1",
+   "variant": "pure_ckpt_8bit",
+   "nproc": 1,
+   "grid_model": "pythia-6.9b"
+  },
+  "model": "pythia-6.9b",
+  "attention": "sdpa",
+  "seq_len": 2048,
+  "micro_batch": 1,
+  "grad_accum": 1,
+  "global_batch_seqs": null,
+  "precision": "bf16_pure",
+  "allow_tf32": false,
+  "checkpointing": "full",
+  "ckpt_every": 2,
+  "optimizer": "adamw8bit",
+  "fused_adam": false,
+  "parallel": "none",
+  "memory_fraction": null,
+  "alloc_conf": "expandable_segments:True",
+  "lr": 0.0003,
+  "weight_decay": 0.0,
+  "betas": [
+   0.9,
+   0.95
+  ],
+  "eps": 1e-08,
+  "warmup_steps": 10,
+  "measure_steps": 30,
+  "probe": false,
+  "probe_steps": 4,
+  "record_grad_norm": false,
+  "phase_memory": true,
+  "torch_profile": false,
+  "memory_snapshot": false,
+  "snapshot_steps": 3,
+  "nsys_capture": false,
+  "telemetry": true,
+  "telemetry_interval_ms": 500,
+  "data": "auto",
+  "seed": 1234,
+  "device": "auto",
+  "num_threads": null,
+  "dist_timeout_s": 300
+ },
+ "status": "oom",
+ "build_s": 2.948305424011778,
+ "allocated_after_init_gb": 13.714604544,
+ "allocator": {
+  "alloc_conf": "expandable_segments:True",
+  "expandable_segments": true,
+  "segments": 2
+ },
+ "oom_step": 0,
+ "error": "CUDA out of memory. Tried to allocate 96.00 MiB. GPU 0 has a total capacity of 23.52 GiB of which 51.75 MiB is free. Including non-PyTorch memory, this process has 23.46 GiB memory in use. Of the allocated memory 22.76 GiB is allocated by PyTorch, and 247.65 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/",
+ "gpu_telemetry": {
+  "n_samples": 8,
+  "all": {
+   "n": 8,
+   "sm_clock_mhz": {
+    "median": 2617.5,
+    "mean": 2623.125,
+    "min": 2520.0,
+    "max": 2730.0
+   },
+   "sm_clock_max_mhz": 3105.0,
+   "mem_clock_mhz": {
+    "median": 10251.0,
+    "mean": 10282.25,
+    "min": 10251.0,
+    "max": 10501.0
+   },
+   "temperature_c": {
+    "median": 58.5,
+    "mean": 59.5,
+    "min": 57.0,
+    "max": 68.0
+   },
+   "power_w": {
+    "median": 81.26,
+    "mean": 84.175,
+    "min": 65.19,
+    "max": 139.55
+   },
+   "utilization_pct": {
+    "median": 0.0,
+    "mean": 23.375,
+    "min": 0.0,
+    "max": 94.0
+   },
+   "pstates": [
+    "P0",
+    "P2"
+   ],
+   "throttle_reasons": [
+    "sw_power_cap"
+   ]
+  },
+  "series_fields": [
+   "t_s",
+   "sm_clock_mhz",
+   "temperature_c",
+   "power_w",
+   "utilization_pct"
+  ],
+  "series": [
+   [
+    0.0,
+    2730.0,
+    59.0,
+    85.46,
+    0.0
+   ],
+   [
+    0.507,
+    2730.0,
+    59.0,
+    81.69,
+    0.0
+   ],
+   [
+    1.01,
+    2730.0,
+    58.0,
+    81.26,
+    0.0
+   ],
+   [
+    1.511,
+    2520.0,
+    58.0,
+    81.26,
+    0.0
+   ],
+   [
+    2.016,
+    2520.0,
+    58.0,
+    65.19,
+    0.0
+   ],
+   [
+    2.517,
+    2520.0,
+    57.0,
+    65.19,
+    0.0
+   ],
+   [
+    3.019,
+    2520.0,
+    59.0,
+    73.8,
+    93.0
+   ],
+   [
+    3.521,
+    2715.0,
+    68.0,
+    139.55,
+    94.0
+   ]
+  ],
+  "fields": [
+   "timestamp",
+   "clocks.sm",
+   "clocks.max.sm",
+   "clocks.mem",
+   "temperature.gpu",
+   "power.draw",
+   "utilization.gpu",
+   "pstate",
+   "clocks_event_reasons.active"
+  ],
+  "interval_ms": 500,
+  "log": "/root/hpc-capstone/E4_composition/results/logs/pure_ckpt_8bit_model6p9b.rank0.smi.csv"
+ },
+ "losses": [],
+ "grad_norms": [],
+ "step_times_s": [],
+ "grad_accum": 1,
+ "world_size": 1,
+ "tokens_per_step": 2048,
+ "memory": {
+  "peak_allocated_gb": 24.551960064,
+  "peak_reserved_gb": 24.73590784,
+  "device_used_gb": 25.198460928,
+  "device_total_gb": 25.252724736,
+  "phases_gb": {}
+ },
+ "model_state_bytes": {},
+ "params": {
+  "total": 6857302016,
+  "embedding_in": 206569472,
+  "unembedding": 206569472,
+  "per_layer": 201379840,
+  "attention_per_layer": 67125248,
+  "n_layers": 32,
+  "hidden": 4096,
+  "heads": 32,
+  "vocab": 50432,
+  "intermediate": 16384,
+  "non_embedding": 6650732544
+ },
+ "checkpointing": {
+  "checkpointed_layers": 32,
+  "checkpointed_attention": 0
+ },
+ "cpu_threads": 13,
+ "prediction": {
+  "weights": 13.714604032,
+  "grads": 13.714604032,
+  "optimizer": 13.714604032,
+  "master": 0.0,
+  "transient_fwd_bwd": 0.0,
+  "transient_opt": 0.0,
+  "activations": 0.536870912,
+  "logits": 1.445986304,
+  "cpu_offloaded": 0.0,
+  "grads_live_fwd_bwd": 0.0,
+  "logits_fwd": 1.239416832,
+  "autocast_fwd": 0.0,
+  "autocast_bwd": 0.0,
+  "remat": 0.285212672,
+  "persistent": 41.143812096,
+  "fwd_peak": 29.205495808,
+  "bwd_peak": 29.41206528,
+  "fwd_bwd_peak": 29.41206528,
+  "opt_step_peak": 41.143812096,
+  "peak": 41.143812096,
+  "unit": "GB per GPU"
+ },
+ "env": {
+  "git_commit": "5d1666157d476072aae749294fc9af16cc299b13",
+  "git_dirty": true,
+  "pod_id": "iiyefr7o4b33eg",
+  "pod_type": "1xRTX4090",
+  "hostname": "3dda2f94429c",
+  "python": "3.12.3",
+  "torch": "2.9.1+cu128",
+  "cuda": "12.8",
+  "cpu_threads_per_process": 13,
+  "runpod_cpu_count": "16",
+  "runpod_mem_gb": "83",
+  "calibration_file": "/root/hpc-capstone/hardware/1xRTX4090/iiyefr7o4b33eg/calibration.json",
+  "pytorch_alloc_conf": null,
+  "transformers": "4.57.6",
+  "gpu_name": "NVIDIA GeForce RTX 4090",
+  "gpu_mem_gb": 25.25,
+  "gpu_count": 1,
+  "cudnn": 91002,
+  "nccl": "2.27.5",
+  "nvidia_smi": "595.112.07, 2715 MHz, 3105 MHz, 63, 450.00 W, 4, 16"
+ }
+}

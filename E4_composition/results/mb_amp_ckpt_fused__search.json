@@ -1,0 +1,39 @@
+{
+ "name": "mb_amp_ckpt_fused",
+ "param": "micro_batch",
+ "values": [
+  1,
+  2,
+  3,
+  4,
+  6,
+  8,
+  12
+ ],
+ "max_fit": 4,
+ "probes": {
+  "4": "ok",
+  "8": "oom",
+  "6": "oom"
+ },
+ "config": {
+  "model": "pythia-1b",
+  "seq_len": 2048,
+  "global_batch_seqs": 24,
+  "warmup_steps": 2,
+  "measure_steps": 8,
+  "alloc_conf": "expandable_segments:True",
+  "tags": {
+   "set": "maxbatch",
+   "variant": "mb_amp_ckpt_fused",
+   "nproc": 1
+  },
+  "precision": "bf16_amp",
+  "checkpointing": "full",
+  "fused_adam": true,
+  "experiment": "E4_composition",
+  "name": "mb_amp_ckpt_fused",
+  "out_dir": "E4_composition/results",
+  "profile_dir": "E4_composition/profiles"
+ }
+}

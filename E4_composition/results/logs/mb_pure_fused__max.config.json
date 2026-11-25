@@ -1,0 +1,21 @@
+{
+ "model": "pythia-1b",
+ "seq_len": 2048,
+ "global_batch_seqs": 24,
+ "warmup_steps": 2,
+ "measure_steps": 8,
+ "alloc_conf": "expandable_segments:True",
+ "tags": {
+  "set": "maxbatch",
+  "variant": "mb_pure_fused",
+  "nproc": 1
+ },
+ "precision": "bf16_pure",
+ "checkpointing": "none",
+ "fused_adam": true,
+ "experiment": "E4_composition",
+ "name": "mb_pure_fused__max",
+ "out_dir": "E4_composition/results",
+ "profile_dir": "E4_composition/profiles",
+ "micro_batch": 4
+}

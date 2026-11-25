@@ -1,0 +1,22 @@
+{
+ "model": "pythia-160m",
+ "checkpointing": "none",
+ "seq_len": 2048,
+ "micro_batch": 4,
+ "warmup_steps": 0,
+ "measure_steps": 500,
+ "record_grad_norm": true,
+ "phase_memory": false,
+ "alloc_conf": "expandable_segments:True",
+ "tags": {
+  "set": "correctness",
+  "variant": "corr_pure_8bit",
+  "nproc": 1
+ },
+ "precision": "bf16_pure",
+ "optimizer": "adamw8bit",
+ "experiment": "E4_composition",
+ "name": "corr_pure_8bit",
+ "out_dir": "E4_composition/results",
+ "profile_dir": "E4_composition/profiles"
+}

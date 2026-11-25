@@ -1,0 +1,21 @@
+{
+ "model": "pythia-160m",
+ "checkpointing": "none",
+ "seq_len": 2048,
+ "micro_batch": 4,
+ "warmup_steps": 0,
+ "measure_steps": 500,
+ "record_grad_norm": true,
+ "phase_memory": false,
+ "alloc_conf": "expandable_segments:True",
+ "tags": {
+  "set": "correctness",
+  "variant": "corr_amp_repeat",
+  "nproc": 1
+ },
+ "precision": "bf16_amp",
+ "experiment": "E4_composition",
+ "name": "corr_amp_repeat",
+ "out_dir": "E4_composition/results",
+ "profile_dir": "E4_composition/profiles"
+}

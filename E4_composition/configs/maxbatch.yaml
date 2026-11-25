@@ -1,0 +1,25 @@
+experiment: E4_composition
+description: >
+  Best throughput per combination on Pythia-1B at the same global batch of 24 sequences: find the
+  largest micro-batch that fits (4-step probes, accumulation = 24 / micro-batch), then measure
+  there. E3: a larger micro-batch helps only through per-micro-batch fixed costs (gradient add,
+  autocast weight re-cast, launch gaps), +14% from 1 to 4 with full checkpointing. Three
+  combinations: amp_ckpt_fused (E3's full-checkpointing series with fused AdamW; predicted max 4),
+  pure_fused (predicted fastest at micro-batch 1; max 4) and pure_ckpt_8bit (least memory;
+  max 12, 24.99 GB predicted, at the limit). Micro-batches divide 24.
+base:
+  model: pythia-1b
+  seq_len: 2048
+  global_batch_seqs: 24
+  warmup_steps: 2
+  measure_steps: 8
+  alloc_conf: "expandable_segments:True"
+  tags: {set: maxbatch}
+variants:
+  - {name: mb_amp_ckpt_fused, precision: bf16_amp, checkpointing: full, fused_adam: true}
+  - {name: mb_pure_fused, precision: bf16_pure, checkpointing: none, fused_adam: true}
+  - {name: mb_pure_ckpt_8bit, precision: bf16_pure, checkpointing: full, optimizer: adamw8bit}
+search:
+  param: micro_batch
+  values: [1, 2, 3, 4, 6, 8, 12]
+  then_benchmark: true

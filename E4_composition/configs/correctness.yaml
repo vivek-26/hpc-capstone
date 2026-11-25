@@ -1,0 +1,29 @@
+experiment: E4_composition
+description: >
+  Do the optimizer variants E4 combines still train like the reference? Pythia-160M, fixed seed
+  and identical batches, 500 steps, loss and gradient norm every step, all against corr_amp
+  (BF16 AMP + PyTorch's default foreach AdamW, the E1-E3 setup). corr_amp_repeat is the noise
+  floor (FlashAttention's backward is not deterministic). Expected: fused AdamW at the noise
+  floor (same math, one kernel); 8-bit AdamW (bitsandbytes, blockwise-quantised moments) close
+  but above it; pure BF16 drifts as in E1 (+0.104 max |dloss| at 200 steps), with or without
+  8-bit. A combination whose loss drifts is flagged on the Pareto plots, not silently kept.
+  Runs first in run.sh: it is also the first GPU run of bitsandbytes in this project.
+  ~1.5 min per run.
+base:
+  model: pythia-160m
+  checkpointing: none
+  seq_len: 2048
+  micro_batch: 4
+  warmup_steps: 0
+  measure_steps: 500
+  record_grad_norm: true
+  phase_memory: false
+  alloc_conf: "expandable_segments:True"
+  tags: {set: correctness}
+variants:
+  - {name: corr_amp, precision: bf16_amp}
+  - {name: corr_amp_repeat, precision: bf16_amp}
+  - {name: corr_amp_fused, precision: bf16_amp, fused_adam: true}
+  - {name: corr_amp_8bit, precision: bf16_amp, optimizer: adamw8bit}
+  - {name: corr_pure_fused, precision: bf16_pure, fused_adam: true}
+  - {name: corr_pure_8bit, precision: bf16_pure, optimizer: adamw8bit}

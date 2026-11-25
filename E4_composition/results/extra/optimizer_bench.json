@@ -1,0 +1,67 @@
+{
+ "gpu": "NVIDIA GeForce RTX 4090",
+ "torch": "2.9.1+cu128",
+ "rows": [
+  {
+   "kind": "foreach",
+   "dtype": "float32",
+   "params": 1011781632,
+   "ms": 80.57548828125,
+   "elements_per_s": 12556940746.897621,
+   "bytes_per_param": 28,
+   "gb_per_s": 351.59434091313346,
+   "step_temp_gb": 4.04922368
+  },
+  {
+   "kind": "foreach",
+   "dtype": "bfloat16",
+   "params": 1011781632,
+   "ms": 40.90890197753906,
+   "elements_per_s": 24732554116.35141,
+   "bytes_per_param": 14,
+   "gb_per_s": 346.2557576289197,
+   "step_temp_gb": 2.023563264
+  },
+  {
+   "kind": "fused",
+   "dtype": "float32",
+   "params": 1011781632,
+   "ms": 37.910211181640626,
+   "elements_per_s": 26688894639.8165,
+   "bytes_per_param": 28,
+   "gb_per_s": 747.289049914862,
+   "step_temp_gb": 0.0
+  },
+  {
+   "kind": "fused",
+   "dtype": "bfloat16",
+   "params": 1011781632,
+   "ms": 35.91239624023437,
+   "elements_per_s": 28173604045.570557,
+   "bytes_per_param": 14,
+   "gb_per_s": 394.4304566379878,
+   "step_temp_gb": 0.0
+  },
+  {
+   "kind": "8bit",
+   "dtype": "float32",
+   "params": 1011781632,
+   "ms": 26.01922607421875,
+   "elements_per_s": 38885923398.10321,
+   "bytes_per_param": 16,
+   "gb_per_s": 622.1747743696513,
+   "step_temp_gb": 0.0
+  },
+  {
+   "kind": "8bit",
+   "dtype": "bfloat16",
+   "params": 1011781632,
+   "ms": 23.495989990234374,
+   "elements_per_s": 43061885556.66419,
+   "bytes_per_param": 10,
+   "gb_per_s": 430.6188555666419,
+   "step_temp_gb": 0.0
+  }
+ ],
+ "note": "bytes_per_param/gb_per_s recomputed on the Mac: the pod-side formula counted the parameter read twice (fixed in scripts/bench_optimizer.py)"
+}

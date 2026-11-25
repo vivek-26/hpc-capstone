@@ -1,0 +1,183 @@
+{
+ "config": {
+  "experiment": "E4_composition",
+  "name": "mb_pure_ckpt_8bit__probe_micro_batch12",
+  "out_dir": "E4_composition/results/probes",
+  "profile_dir": "E4_composition/profiles",
+  "tags": {
+   "set": "maxbatch",
+   "variant": "mb_pure_ckpt_8bit",
+   "nproc": 1
+  },
+  "model": "pythia-1b",
+  "attention": "sdpa",
+  "seq_len": 2048,
+  "micro_batch": 12,
+  "grad_accum": 2,
+  "global_batch_seqs": 24,
+  "precision": "bf16_pure",
+  "allow_tf32": false,
+  "checkpointing": "full",
+  "ckpt_every": 2,
+  "optimizer": "adamw8bit",
+  "fused_adam": false,
+  "parallel": "none",
+  "memory_fraction": null,
+  "alloc_conf": "expandable_segments:True",
+  "lr": 0.0003,
+  "weight_decay": 0.0,
+  "betas": [
+   0.9,
+   0.95
+  ],
+  "eps": 1e-08,
+  "warmup_steps": 2,
+  "measure_steps": 8,
+  "probe": true,
+  "probe_steps": 4,
+  "record_grad_norm": false,
+  "phase_memory": true,
+  "torch_profile": false,
+  "memory_snapshot": false,
+  "snapshot_steps": 3,
+  "nsys_capture": false,
+  "telemetry": true,
+  "telemetry_interval_ms": 500,
+  "data": "auto",
+  "seed": 1234,
+  "device": "auto",
+  "num_threads": null,
+  "dist_timeout_s": 300
+ },
+ "status": "ok",
+ "build_s": 2.396097681019455,
+ "allocated_after_init_gb": 2.023563776,
+ "allocator": {
+  "alloc_conf": "expandable_segments:True",
+  "expandable_segments": true,
+  "segments": 2
+ },
+ "gpu_telemetry": null,
+ "losses": [
+  11.255094528198242,
+  12.302997589111328,
+  11.757041931152344,
+  10.532577514648438
+ ],
+ "grad_norms": [],
+ "step_times_s": [
+  3.019738803966902,
+  2.931108149001375,
+  2.8132634639623575,
+  2.8065202289726585
+ ],
+ "grad_accum": 2,
+ "world_size": 1,
+ "tokens_per_step": 49152,
+ "memory": {
+  "peak_allocated_gb": 22.770798592,
+  "peak_reserved_gb": 24.069013504,
+  "device_used_gb": 23.608819712,
+  "device_total_gb": 25.252724736,
+  "phases_gb": {}
+ },
+ "model_state_bytes": {
+  "params": {
+   "cuda": 2023563264
+  },
+  "grads": {},
+  "optimizer": {
+   "cuda": 2056381440
+  }
+ },
+ "params": {
+  "total": 1011781632,
+  "embedding_in": 103022592,
+  "unembedding": 103022592,
+  "per_layer": 50358272,
+  "attention_per_layer": 16785408,
+  "n_layers": 16,
+  "hidden": 2048,
+  "heads": 8,
+  "vocab": 50304,
+  "intermediate": 8192,
+  "non_embedding": 908759040
+ },
+ "checkpointing": {
+  "checkpointed_layers": 16,
+  "checkpointed_attention": 0
+ },
+ "cpu_threads": 13,
+ "prediction": {
+  "weights": 2.023563264,
+  "grads": 2.023563264,
+  "optimizer": 2.023563264,
+  "master": 0.0,
+  "transient_fwd_bwd": 0.0,
+  "transient_opt": 0.0,
+  "activations": 1.610612736,
+  "logits": 17.307795456,
+  "cpu_offloaded": 0.0,
+  "grads_live_fwd_bwd": 2.023563264,
+  "logits_fwd": 14.835253248,
+  "autocast_fwd": 0.0,
+  "autocast_bwd": 0.0,
+  "remat": 1.711276032,
+  "persistent": 6.070689792,
+  "fwd_peak": 22.516555776,
+  "bwd_peak": 24.989097984,
+  "fwd_bwd_peak": 24.989097984,
+  "opt_step_peak": 6.070689792,
+  "peak": 24.989097984,
+  "unit": "GB per GPU"
+ },
+ "timing": {
+  "median_s": 2.872185806481866,
+  "iqr_s": 0.14168815752782393,
+  "p25_s": 2.8115776552149327,
+  "p75_s": 2.9532658127427567,
+  "mean_s": 2.8926576614758233,
+  "std_s": 0.0885312835172333,
+  "cv": 0.030605517098094826,
+  "n": 4
+ },
+ "throughput": {
+  "tokens_per_s": 17113.098981644984,
+  "tokens_per_s_per_gpu": 17113.098981644984
+ },
+ "flops": {
+  "model_per_token": 6257860608.0,
+  "hardware_per_token": 7600824320.0,
+  "peak_key": "bf16",
+  "peak_tflops": {
+   "datasheet": 165.2,
+   "calibrated": 169.2946800193287
+  },
+  "mfu_datasheet": 0.6482529539832994,
+  "hfu_datasheet": 0.7873708167690946,
+  "mfu_calibrated": 0.6325738527980574,
+  "hfu_calibrated": 0.7683269132580166
+ },
+ "env": {
+  "git_commit": "5d1666157d476072aae749294fc9af16cc299b13",
+  "git_dirty": true,
+  "pod_id": "iiyefr7o4b33eg",
+  "pod_type": "1xRTX4090",
+  "hostname": "3dda2f94429c",
+  "python": "3.12.3",
+  "torch": "2.9.1+cu128",
+  "cuda": "12.8",
+  "cpu_threads_per_process": 13,
+  "runpod_cpu_count": "16",
+  "runpod_mem_gb": "83",
+  "calibration_file": "/root/hpc-capstone/hardware/1xRTX4090/iiyefr7o4b33eg/calibration.json",
+  "pytorch_alloc_conf": null,
+  "transformers": "4.57.6",
+  "gpu_name": "NVIDIA GeForce RTX 4090",
+  "gpu_mem_gb": 25.25,
+  "gpu_count": 1,
+  "cudnn": 91002,
+  "nccl": "2.27.5",
+  "nvidia_smi": "595.112.07, 2640 MHz, 3105 MHz, 71, 450.00 W, 4, 16"
+ }
+}

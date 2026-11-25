@@ -1,0 +1,39 @@
+experiment: E4_composition
+description: >
+  Throughput where it matters: a fixed global batch of 24 sequences (49,152 tokens) per optimizer
+  step, as in E3, reached by gradient accumulation at micro-batch 1. E3 showed that at
+  micro-batch 1 without accumulation the foreach-AdamW step is ~40% of a 1B step, so the
+  pareto.yaml speeds mostly measure the optimizer; here it is amortised over 24 sequences, and
+  memory includes the accumulated gradient, as in real training. This is the
+  memory-vs-throughput Pareto frontier of the report.
+  Runs: every combination on Pythia-1B; on 1.4B and 2.8B the combinations predicted to fit under
+  accumulation, plus gb24_amp_ckpt_fused on 1.4B, predicted to OOM (26.7 GB) although it fits
+  without accumulation (22.6 GB): with fused AdamW the optimizer-step branch no longer hides the
+  4 B/param accumulated gradient (E3 finding). 2 warm-up + 8 measured optimizer steps;
+  each step is 24 forward/backward passes (E3: step-time CV 0.02-1.3%).
+base:
+  seq_len: 2048
+  micro_batch: 1
+  global_batch_seqs: 24
+  warmup_steps: 2
+  measure_steps: 8
+  alloc_conf: "expandable_segments:True"
+  tags: {set: gb24}
+variants:
+  - {name: gb24_fp32, precision: fp32, checkpointing: none, grid: {model: [pythia-1b]}}
+  - {name: gb24_amp, precision: bf16_amp, checkpointing: none, grid: {model: [pythia-1b]}}
+  - {name: gb24_amp_fused, precision: bf16_amp, checkpointing: none, fused_adam: true,
+     grid: {model: [pythia-1b]}}
+  - {name: gb24_amp_ckpt, precision: bf16_amp, checkpointing: full, grid: {model: [pythia-1b]}}
+  - {name: gb24_amp_ckpt_fused, precision: bf16_amp, checkpointing: full, fused_adam: true,
+     grid: {model: [pythia-1b, pythia-1.4b]}}
+  - {name: gb24_amp_ckpt_8bit, precision: bf16_amp, checkpointing: full, optimizer: adamw8bit,
+     grid: {model: [pythia-1b, pythia-1.4b]}}
+  - {name: gb24_pure_fused, precision: bf16_pure, checkpointing: none, fused_adam: true,
+     grid: {model: [pythia-1b, pythia-1.4b]}}
+  - {name: gb24_pure_ckpt_fused, precision: bf16_pure, checkpointing: full, fused_adam: true,
+     grid: {model: [pythia-1b, pythia-1.4b, pythia-2.8b]}}
+  - {name: gb24_pure_8bit, precision: bf16_pure, checkpointing: none, optimizer: adamw8bit,
+     grid: {model: [pythia-1b, pythia-1.4b, pythia-2.8b]}}
+  - {name: gb24_pure_ckpt_8bit, precision: bf16_pure, checkpointing: full, optimizer: adamw8bit,
+     grid: {model: [pythia-1b, pythia-1.4b, pythia-2.8b]}}
