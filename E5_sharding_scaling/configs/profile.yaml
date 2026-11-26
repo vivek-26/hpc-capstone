@@ -1,0 +1,32 @@
+experiment: E5_sharding_scaling
+description: >
+  Where does the time go? torch.profiler traces (wait 1, warmup 2, active 3) per sharding mode;
+  common/trace_analysis.py turns them into compute / overlapped comm / exposed comm / idle per
+  step. Target for a healthy job: exposed comm <= 5-10% of step time. Not used for timing.
+  Two groups: one micro-batch per step (the memory runs' configuration: one collective round
+  per step) and the strong-scaling configuration (global batch 8, k = 8 / p micro-batches),
+  whose exposed communication explains the scaling efficiency (added before the E5 session).
+nproc: 2
+out_subdir: profiling
+base:
+  model: pythia-1b
+  precision: bf16_amp
+  checkpointing: full
+  seq_len: 2048
+  micro_batch: 1
+  grad_accum: 1
+  warmup_steps: 0
+  measure_steps: 6
+  torch_profile: true
+  phase_memory: false
+  alloc_conf: "expandable_segments:True"
+variants:
+  - {name: prof_ddp, parallel: ddp}
+  - {name: prof_zero1, parallel: zero1}
+  - {name: prof_fsdp_grad_op, parallel: fsdp_grad_op}
+  - {name: prof_fsdp_full, parallel: fsdp_full}
+  - {name: prof_fsdp_offload, parallel: fsdp_offload}
+  # strong-scaling configuration (global batch 8)
+  - {name: prof_gb8_ddp, parallel: ddp, global_batch_seqs: 8}
+  - {name: prof_gb8_fsdp_full, parallel: fsdp_full, global_batch_seqs: 8}
+  - {name: prof_gb8_fsdp_full_reduce, parallel: fsdp_full, global_batch_seqs: 8, fsdp_reduce_every_micro: true}

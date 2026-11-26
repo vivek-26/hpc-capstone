@@ -1,0 +1,22 @@
+{
+ "precision": "bf16_amp",
+ "checkpointing": "full",
+ "seq_len": 2048,
+ "micro_batch": 1,
+ "grad_accum": 1,
+ "warmup_steps": 5,
+ "measure_steps": 20,
+ "alloc_conf": "expandable_segments:True",
+ "parallel": "ddp",
+ "fused_adam": true,
+ "model": "pythia-1.4b",
+ "experiment": "E5_sharding_scaling",
+ "name": "ddp_fused_model1p4b_p2",
+ "out_dir": "E5_sharding_scaling/results",
+ "profile_dir": "E5_sharding_scaling/profiles",
+ "tags": {
+  "variant": "ddp_fused",
+  "nproc": 2,
+  "grid_model": "pythia-1.4b"
+ }
+}

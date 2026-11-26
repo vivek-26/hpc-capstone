@@ -1,0 +1,23 @@
+{
+ "model": "pythia-1b",
+ "precision": "bf16_amp",
+ "checkpointing": "full",
+ "seq_len": 2048,
+ "micro_batch": 1,
+ "grad_accum": 1,
+ "warmup_steps": 3,
+ "measure_steps": 5,
+ "alloc_conf": "expandable_segments:True",
+ "phase_memory": false,
+ "telemetry": false,
+ "parallel": "fsdp_full",
+ "experiment": "E5_sharding_scaling",
+ "name": "nsys_fsdp_full_p2",
+ "out_dir": "E5_sharding_scaling/results/nsys",
+ "profile_dir": "E5_sharding_scaling/profiles",
+ "tags": {
+  "variant": "nsys_fsdp_full",
+  "nproc": 2
+ },
+ "nsys_capture": true
+}

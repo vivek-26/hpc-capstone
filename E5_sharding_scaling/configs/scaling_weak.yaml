@@ -1,0 +1,21 @@
+experiment: E5_sharding_scaling
+description: >
+  Weak scaling: fixed work per GPU (micro-batch 1 x 4 accumulation steps), so the global batch
+  grows with p. E_weak(p) = T(1) / T(p). Run with --nproc 1, 2, 4.
+nproc: 2
+# Mode-to-mode step-time differences here are a few percent, so each run is repeated 3x
+# (modes differ by a few percent); analyze.py reports the median of the repeats and their spread.
+repeats: 3
+base:
+  model: pythia-1b
+  precision: bf16_amp
+  checkpointing: full
+  seq_len: 2048
+  micro_batch: 1
+  grad_accum: 4
+  warmup_steps: 5
+  measure_steps: 20
+  alloc_conf: "expandable_segments:True"
+variants:
+  - {name: weak_ddp, parallel: ddp}
+  - {name: weak_fsdp_full, parallel: fsdp_full}

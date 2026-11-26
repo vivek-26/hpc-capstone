@@ -1,0 +1,23 @@
+{
+ "model": "pythia-1b",
+ "precision": "bf16_amp",
+ "checkpointing": "full",
+ "seq_len": 2048,
+ "micro_batch": 1,
+ "grad_accum": 1,
+ "warmup_steps": 0,
+ "measure_steps": 6,
+ "torch_profile": true,
+ "phase_memory": false,
+ "alloc_conf": "expandable_segments:True",
+ "parallel": "ddp",
+ "global_batch_seqs": 8,
+ "experiment": "E5_sharding_scaling",
+ "name": "prof_gb8_ddp_p4",
+ "out_dir": "E5_sharding_scaling/results/profiling",
+ "profile_dir": "E5_sharding_scaling/profiles",
+ "tags": {
+  "variant": "prof_gb8_ddp",
+  "nproc": 4
+ }
+}

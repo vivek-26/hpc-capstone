@@ -1,0 +1,22 @@
+{
+ "model": "pythia-160m",
+ "precision": "bf16_amp",
+ "checkpointing": "full",
+ "seq_len": 2048,
+ "micro_batch": 1,
+ "global_batch_seqs": 4,
+ "warmup_steps": 0,
+ "measure_steps": 10,
+ "record_grad_norm": true,
+ "phase_memory": false,
+ "alloc_conf": "expandable_segments:True",
+ "parallel": "zero1",
+ "experiment": "E5_sharding_scaling",
+ "name": "corr_bf16_zero1_p4",
+ "out_dir": "E5_sharding_scaling/results",
+ "profile_dir": "E5_sharding_scaling/profiles",
+ "tags": {
+  "variant": "corr_bf16_zero1",
+  "nproc": 4
+ }
+}

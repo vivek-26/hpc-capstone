@@ -1,0 +1,21 @@
+{
+ "model": "pythia-1b",
+ "precision": "bf16_amp",
+ "checkpointing": "full",
+ "seq_len": 2048,
+ "micro_batch": 1,
+ "global_batch_seqs": 8,
+ "warmup_steps": 5,
+ "measure_steps": 20,
+ "alloc_conf": "expandable_segments:True",
+ "parallel": "fsdp_full",
+ "fsdp_reduce_every_micro": true,
+ "experiment": "E5_sharding_scaling",
+ "name": "strong_fsdp_full_reduce_p1_r1",
+ "out_dir": "E5_sharding_scaling/results",
+ "profile_dir": "E5_sharding_scaling/profiles",
+ "tags": {
+  "variant": "strong_fsdp_full_reduce",
+  "nproc": 1
+ }
+}

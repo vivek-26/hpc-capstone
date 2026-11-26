@@ -1,0 +1,47 @@
+experiment: E5_sharding_scaling
+description: >
+  Every sharding mode must train like a single GPU on the same global batch (identical
+  sequences, identical initial weights: common/model.py). Pythia-160M, global batch 4, 10 steps.
+  corr_single* run without torchrun (the references). Two sets (revised before the E5 session):
+  (1) FP32, no checkpointing: the exact comparison, against the noise floor of two identical
+  single-GPU runs (FP32 memory-efficient attention backward is not deterministic; E2 floor 9.5e-7);
+  (2) BF16 AMP + full checkpointing, the configuration every E5 timing run uses. Under FSDP,
+  bf16_amp means MixedPrecisionPolicy(param_dtype=bf16, reduce_dtype=fp32) *and* autocast: every
+  parameter (embedding and LayerNorm too) is gathered in BF16, so the residual stream runs in
+  BF16, where single-GPU autocast keeps it in FP32. DDP / ZeRO-1 run the single-GPU numerics. So
+  FSDP is expected to differ from one GPU by more than DDP does, by BF16 rounding (to be measured).
+  The first runs of an E5 session double as the multi-GPU debug runs.
+  At p = 2 global batch 4 means 2 accumulation steps per GPU, so corr_bf16_fsdp_full_reduce
+  (reduce-scatter after every micro-batch) differs from corr_bf16_fsdp_full; at p = 4 they coincide.
+nproc: 2
+base:
+  model: pythia-160m
+  precision: fp32
+  checkpointing: none
+  seq_len: 2048
+  micro_batch: 1
+  global_batch_seqs: 4
+  warmup_steps: 0
+  measure_steps: 10
+  record_grad_norm: true
+  phase_memory: false
+  alloc_conf: "expandable_segments:True"
+variants:
+  # (1) FP32: exact comparison
+  - {name: corr_single, parallel: none}
+  - {name: corr_single_repeat, parallel: none}          # noise floor
+  - {name: corr_ddp, parallel: ddp}
+  - {name: corr_zero1, parallel: zero1}
+  - {name: corr_fsdp_grad_op, parallel: fsdp_grad_op}
+  - {name: corr_fsdp_full, parallel: fsdp_full}
+  - {name: corr_fsdp_offload, parallel: fsdp_offload}
+  # (2) BF16 AMP + full checkpointing: the timing runs' configuration
+  - {name: corr_bf16_single, parallel: none, precision: bf16_amp, checkpointing: full}
+  - {name: corr_bf16_single_repeat, parallel: none, precision: bf16_amp, checkpointing: full}
+  - {name: corr_bf16_ddp, parallel: ddp, precision: bf16_amp, checkpointing: full}
+  - {name: corr_bf16_zero1, parallel: zero1, precision: bf16_amp, checkpointing: full}
+  - {name: corr_bf16_fsdp_grad_op, parallel: fsdp_grad_op, precision: bf16_amp, checkpointing: full}
+  - {name: corr_bf16_fsdp_full, parallel: fsdp_full, precision: bf16_amp, checkpointing: full}
+  - {name: corr_bf16_fsdp_full_reduce, parallel: fsdp_full, precision: bf16_amp, checkpointing: full,
+     fsdp_reduce_every_micro: true}
+  - {name: corr_bf16_fsdp_offload, parallel: fsdp_offload, precision: bf16_amp, checkpointing: full}

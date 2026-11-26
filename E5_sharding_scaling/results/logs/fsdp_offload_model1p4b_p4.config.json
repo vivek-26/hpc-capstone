@@ -1,0 +1,21 @@
+{
+ "precision": "bf16_amp",
+ "checkpointing": "full",
+ "seq_len": 2048,
+ "micro_batch": 1,
+ "grad_accum": 1,
+ "warmup_steps": 5,
+ "measure_steps": 20,
+ "alloc_conf": "expandable_segments:True",
+ "parallel": "fsdp_offload",
+ "model": "pythia-1.4b",
+ "experiment": "E5_sharding_scaling",
+ "name": "fsdp_offload_model1p4b_p4",
+ "out_dir": "E5_sharding_scaling/results",
+ "profile_dir": "E5_sharding_scaling/profiles",
+ "tags": {
+  "variant": "fsdp_offload",
+  "nproc": 4,
+  "grid_model": "pythia-1.4b"
+ }
+}
