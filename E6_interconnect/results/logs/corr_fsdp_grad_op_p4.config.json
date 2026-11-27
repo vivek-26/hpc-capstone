@@ -1,0 +1,23 @@
+{
+ "model": "pythia-160m",
+ "precision": "fp32",
+ "checkpointing": "none",
+ "seq_len": 2048,
+ "micro_batch": 1,
+ "global_batch_seqs": 4,
+ "warmup_steps": 0,
+ "measure_steps": 10,
+ "record_grad_norm": true,
+ "phase_memory": false,
+ "alloc_conf": "expandable_segments:True",
+ "memory_cap_gb": 24.6,
+ "parallel": "fsdp_grad_op",
+ "experiment": "E6_interconnect",
+ "name": "corr_fsdp_grad_op_p4",
+ "out_dir": "E6_interconnect/results",
+ "profile_dir": "E6_interconnect/profiles",
+ "tags": {
+  "variant": "corr_fsdp_grad_op",
+  "nproc": 4
+ }
+}

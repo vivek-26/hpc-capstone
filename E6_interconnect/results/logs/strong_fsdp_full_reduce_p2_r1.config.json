@@ -1,0 +1,22 @@
+{
+ "model": "pythia-1b",
+ "precision": "bf16_amp",
+ "checkpointing": "full",
+ "seq_len": 2048,
+ "micro_batch": 1,
+ "global_batch_seqs": 8,
+ "warmup_steps": 5,
+ "measure_steps": 20,
+ "alloc_conf": "expandable_segments:True",
+ "memory_cap_gb": 24.6,
+ "parallel": "fsdp_full",
+ "fsdp_reduce_every_micro": true,
+ "experiment": "E6_interconnect",
+ "name": "strong_fsdp_full_reduce_p2_r1",
+ "out_dir": "E6_interconnect/results",
+ "profile_dir": "E6_interconnect/profiles",
+ "tags": {
+  "variant": "strong_fsdp_full_reduce",
+  "nproc": 2
+ }
+}

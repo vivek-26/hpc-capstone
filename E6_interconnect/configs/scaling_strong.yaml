@@ -1,0 +1,34 @@
+experiment: E6_interconnect
+description: >
+  E6: identical to E5's file of the same name, run on 4x A100 SXM 80 GB
+  (NVLink), with each process's caching allocator capped at 24.6 GB (memory_cap_gb), what an RTX
+  4090's allocator can reach (25.25 GB minus the 0.64-0.66 GB of CUDA context + NCCL that E5
+  measured outside it), so 'fits' means the same as on a 4090. E5's text follows.
+  Strong scaling (Week 5g p.62-63): fixed global batch of 8 sequences (16k tokens), more GPUs
+  -> fewer accumulation steps per GPU (k = 8 / p). E_strong(p) = T(1) / (p * T(p)). Run with
+  --nproc 1, 2, 4. Every mode accumulates with communication on the last micro-batch only
+  (DDP no_sync; FSDP set_requires_gradient_sync(False)), except strong_fsdp_full_reduce, which
+  reduce-scatters after every micro-batch: k x the reduce-scatter traffic, but gradients stay
+  sharded (FSDP2 otherwise keeps unsharded FP32 gradients between micro-batches, ~4 GB on 1B;
+  common/memory_model.py). Full checkpointing (as E5's memory runs) raises compute per step by ~14% (E2),
+  which makes communication look relatively cheaper; the README says so.
+nproc: 2
+# Mode-to-mode step-time differences here are a few percent, so each run is repeated 3x
+# (modes differ by a few percent); analyze.py reports the median of the repeats and their spread.
+repeats: 3
+base:
+  model: pythia-1b
+  precision: bf16_amp
+  checkpointing: full
+  seq_len: 2048
+  micro_batch: 1
+  global_batch_seqs: 8
+  warmup_steps: 5
+  measure_steps: 20
+  alloc_conf: "expandable_segments:True"
+  memory_cap_gb: 24.6
+variants:
+  - {name: strong_ddp, parallel: ddp}
+  - {name: strong_fsdp_full, parallel: fsdp_full}
+  - {name: strong_fsdp_full_reduce, parallel: fsdp_full, fsdp_reduce_every_micro: true}
+  - {name: strong_fsdp_grad_op, parallel: fsdp_grad_op}

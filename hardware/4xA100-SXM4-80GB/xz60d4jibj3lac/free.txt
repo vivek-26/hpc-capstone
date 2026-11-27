@@ -1,0 +1,3 @@
+               total        used        free      shared  buff/cache   available
+Mem:           944Gi        85Gi       422Gi        36Mi       445Gi       859Gi
+Swap:             0B          0B          0B

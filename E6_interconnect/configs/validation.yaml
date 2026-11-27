@@ -1,0 +1,26 @@
+experiment: E6_interconnect
+description: >
+  E6: identical to E5's file of the same name, run on 4x A100 SXM 80 GB
+  (NVLink), with each process's caching allocator capped at 24.6 GB (memory_cap_gb), what an RTX
+  4090's allocator can reach (25.25 GB minus the 0.64-0.66 GB of CUDA context + NCCL that E5
+  measured outside it), so 'fits' means the same as on a 4090. E5's text follows.
+  Short-run validation for the multi-GPU experiments (do short runs give the same answer as long ones, and does the GPU heat up?): the FSDP
+  (ZeRO-3) strong-scaling configuration on 2 GPUs, run for ~5 minutes instead of 20 measured
+  steps. Step time, peak memory and per-GPU clocks / temperatures over the long run are compared
+  with the short runs named in compare_to (all repeats).
+out_subdir: validation
+run_timeout_s: 1800
+nproc: 2
+base:
+  model: pythia-1b
+  precision: bf16_amp
+  checkpointing: full
+  seq_len: 2048
+  micro_batch: 1
+  global_batch_seqs: 8
+  warmup_steps: 5
+  measure_steps: 300
+  alloc_conf: "expandable_segments:True"
+  memory_cap_gb: 24.6
+variants:
+  - {name: validate_fsdp_full, parallel: fsdp_full, tags: {compare_to: strong_fsdp_full_p2}}

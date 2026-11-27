@@ -1,0 +1,196 @@
+{
+ "world": 4,
+ "nccl": "2.27.5",
+ "gpu": "NVIDIA A100-SXM4-80GB",
+ "rows": [
+  {
+   "op": "all_reduce",
+   "bytes": 8192,
+   "time_us": 28.561570215970278,
+   "algbw_gbps": 0.28681896471572216,
+   "busbw_gbps": 0.4302284470735832
+  },
+  {
+   "op": "all_gather",
+   "bytes": 8192,
+   "time_us": 18.457850674167275,
+   "algbw_gbps": 0.4438219890610086,
+   "busbw_gbps": 0.33286649179575645
+  },
+  {
+   "op": "reduce_scatter",
+   "bytes": 8192,
+   "time_us": 20.12653974816203,
+   "algbw_gbps": 0.40702475947203487,
+   "busbw_gbps": 0.30526856960402615
+  },
+  {
+   "op": "all_reduce",
+   "bytes": 32768,
+   "time_us": 21.219049813225865,
+   "algbw_gbps": 1.5442727307975712,
+   "busbw_gbps": 2.316409096196357
+  },
+  {
+   "op": "all_gather",
+   "bytes": 32768,
+   "time_us": 18.74162000603974,
+   "algbw_gbps": 1.7484080879582486,
+   "busbw_gbps": 1.3113060659686866
+  },
+  {
+   "op": "reduce_scatter",
+   "bytes": 32768,
+   "time_us": 20.129740005359054,
+   "algbw_gbps": 1.6278402001852146,
+   "busbw_gbps": 1.2208801501389108
+  },
+  {
+   "op": "all_reduce",
+   "bytes": 131072,
+   "time_us": 21.261260844767094,
+   "algbw_gbps": 6.164827239408992,
+   "busbw_gbps": 9.247240859113488
+  },
+  {
+   "op": "all_gather",
+   "bytes": 131072,
+   "time_us": 18.87280959635973,
+   "algbw_gbps": 6.945017875095912,
+   "busbw_gbps": 5.208763406321934
+  },
+  {
+   "op": "reduce_scatter",
+   "bytes": 131072,
+   "time_us": 20.412079757079482,
+   "algbw_gbps": 6.421295701362355,
+   "busbw_gbps": 4.815971776021766
+  },
+  {
+   "op": "all_reduce",
+   "bytes": 524288,
+   "time_us": 28.375639813020825,
+   "algbw_gbps": 18.476693510869072,
+   "busbw_gbps": 27.71504026630361
+  },
+  {
+   "op": "all_gather",
+   "bytes": 524288,
+   "time_us": 20.68702015094459,
+   "algbw_gbps": 25.34381443893264,
+   "busbw_gbps": 19.00786082919948
+  },
+  {
+   "op": "reduce_scatter",
+   "bytes": 524288,
+   "time_us": 21.1636396124959,
+   "algbw_gbps": 24.77305461629759,
+   "busbw_gbps": 18.579790962223193
+  },
+  {
+   "op": "all_reduce",
+   "bytes": 2097152,
+   "time_us": 59.20554976910353,
+   "algbw_gbps": 35.42154423324688,
+   "busbw_gbps": 53.132316349870315
+  },
+  {
+   "op": "all_gather",
+   "bytes": 2097152,
+   "time_us": 64.68170322477818,
+   "algbw_gbps": 32.42264652048659,
+   "busbw_gbps": 24.316984890364942
+  },
+  {
+   "op": "reduce_scatter",
+   "bytes": 2097152,
+   "time_us": 61.37120071798563,
+   "algbw_gbps": 34.1715980046876,
+   "busbw_gbps": 25.6286985035157
+  },
+  {
+   "op": "all_reduce",
+   "bytes": 8388608,
+   "time_us": 130.83789963275194,
+   "algbw_gbps": 64.11451134224815,
+   "busbw_gbps": 96.17176701337223
+  },
+  {
+   "op": "all_gather",
+   "bytes": 8388608,
+   "time_us": 94.07110046595335,
+   "algbw_gbps": 89.17306121061105,
+   "busbw_gbps": 66.87979590795828
+  },
+  {
+   "op": "reduce_scatter",
+   "bytes": 8388608,
+   "time_us": 80.42234694585204,
+   "algbw_gbps": 104.30692859097992,
+   "busbw_gbps": 78.23019644323495
+  },
+  {
+   "op": "all_reduce",
+   "bytes": 33554432,
+   "time_us": 317.7235019393265,
+   "algbw_gbps": 105.60890773011705,
+   "busbw_gbps": 158.4133615951756
+  },
+  {
+   "op": "all_gather",
+   "bytes": 33554432,
+   "time_us": 199.88470012322068,
+   "algbw_gbps": 167.86893633837445,
+   "busbw_gbps": 125.90170225378084
+  },
+  {
+   "op": "reduce_scatter",
+   "bytes": 33554432,
+   "time_us": 521.5885990764946,
+   "algbw_gbps": 64.33122207695918,
+   "busbw_gbps": 48.24841655771938
+  },
+  {
+   "op": "all_reduce",
+   "bytes": 134217728,
+   "time_us": 1067.7496960852295,
+   "algbw_gbps": 125.70149023885698,
+   "busbw_gbps": 188.55223535828546
+  },
+  {
+   "op": "all_gather",
+   "bytes": 134217728,
+   "time_us": 616.6700506582856,
+   "algbw_gbps": 217.6491753681319,
+   "busbw_gbps": 163.23688152609893
+  },
+  {
+   "op": "reduce_scatter",
+   "bytes": 134217728,
+   "time_us": 570.6754513084888,
+   "algbw_gbps": 235.1909963750065,
+   "busbw_gbps": 176.39324728125487
+  },
+  {
+   "op": "all_reduce",
+   "bytes": 536870912,
+   "time_us": 4001.999698812142,
+   "algbw_gbps": 134.1506627697528,
+   "busbw_gbps": 201.22599415462923
+  },
+  {
+   "op": "all_gather",
+   "bytes": 536870912,
+   "time_us": 2179.8925998155028,
+   "algbw_gbps": 246.2831939726932,
+   "busbw_gbps": 184.7123954795199
+  },
+  {
+   "op": "reduce_scatter",
+   "bytes": 536870912,
+   "time_us": 1975.98019731231,
+   "algbw_gbps": 271.698528522827,
+   "busbw_gbps": 203.77389639212026
+  }
+ ]
+}

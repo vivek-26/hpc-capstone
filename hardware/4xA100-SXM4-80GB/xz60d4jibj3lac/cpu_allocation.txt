@@ -1,0 +1,8 @@
+cgroup filesystem: cgroup2fs
+/sys/fs/cgroup/cpu.max = 8160000 100000
+/sys/fs/cgroup/memory.max = 470999998464
+threads            81
+cgroup_quota       81.6
+cgroup_source      cgroup v2 cpu.max
+runpod_cpu_count   96
+affinity           192

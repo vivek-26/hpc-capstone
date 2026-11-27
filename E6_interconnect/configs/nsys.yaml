@@ -1,0 +1,29 @@
+experiment: E6_interconnect
+description: >
+  E6: identical to E5's file of the same name, run on 4x A100 SXM 80 GB
+  (NVLink), with each process's caching allocator capped at 24.6 GB (memory_cap_gb), what an RTX
+  4090's allocator can reach (25.25 GB minus the 0.64-0.66 GB of CUDA context + NCCL that E5
+  measured outside it), so 'fits' means the same as on a 4090. E5's text follows.
+  Nsight Systems timelines of DDP and FSDP (ZeRO-3) on 2 GPUs: NCCL kernels next to compute on
+  the same timeline, NVTX ranges per phase. `nsys stats` CSVs land in profiles/nsys/ (common/
+  sweep.py); the .nsys-rep stays in profiles/raw/ for the GUI. GPU-metrics sampling is blocked
+  in Runpod containers and is not requested.
+out_subdir: nsys
+nsys: true
+nproc: 2
+base:
+  model: pythia-1b
+  precision: bf16_amp
+  checkpointing: full
+  seq_len: 2048
+  micro_batch: 1
+  grad_accum: 1
+  warmup_steps: 3
+  measure_steps: 5
+  alloc_conf: "expandable_segments:True"
+  memory_cap_gb: 24.6
+  phase_memory: false
+  telemetry: false
+variants:
+  - {name: nsys_ddp, parallel: ddp}
+  - {name: nsys_fsdp_full, parallel: fsdp_full}

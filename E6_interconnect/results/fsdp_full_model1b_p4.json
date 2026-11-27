@@ -1,0 +1,648 @@
+{
+ "config": {
+  "experiment": "E6_interconnect",
+  "name": "fsdp_full_model1b_p4",
+  "out_dir": "E6_interconnect/results",
+  "profile_dir": "E6_interconnect/profiles",
+  "tags": {
+   "variant": "fsdp_full",
+   "nproc": 4,
+   "grid_model": "pythia-1b"
+  },
+  "model": "pythia-1b",
+  "attention": "sdpa",
+  "seq_len": 2048,
+  "micro_batch": 1,
+  "grad_accum": 1,
+  "global_batch_seqs": null,
+  "precision": "bf16_amp",
+  "allow_tf32": false,
+  "checkpointing": "full",
+  "ckpt_every": 2,
+  "optimizer": "adamw",
+  "fused_adam": false,
+  "parallel": "fsdp_full",
+  "fsdp_reduce_every_micro": false,
+  "memory_fraction": null,
+  "memory_cap_gb": 24.6,
+  "alloc_conf": "expandable_segments:True",
+  "lr": 0.0003,
+  "weight_decay": 0.0,
+  "betas": [
+   0.9,
+   0.95
+  ],
+  "eps": 1e-08,
+  "warmup_steps": 5,
+  "measure_steps": 20,
+  "probe": false,
+  "probe_steps": 4,
+  "record_grad_norm": false,
+  "phase_memory": true,
+  "torch_profile": false,
+  "memory_snapshot": false,
+  "snapshot_steps": 3,
+  "nsys_capture": false,
+  "telemetry": true,
+  "telemetry_interval_ms": 500,
+  "data": "auto",
+  "seed": 1234,
+  "device": "auto",
+  "num_threads": null,
+  "dist_timeout_s": 300
+ },
+ "status": "ok",
+ "memory_cap": {
+  "fraction": 0.28908925678542935,
+  "cap_gb": 24.6,
+  "device_total_gb": 85.094825984
+ },
+ "build_s": 2.24759324407205,
+ "allocated_after_init_gb": 1.011782144,
+ "allocator": {
+  "alloc_conf": "expandable_segments:True",
+  "expandable_segments": true,
+  "segments": 2
+ },
+ "gpu_telemetry": {
+  "n_samples": 16,
+  "warmup": {
+   "n": 10,
+   "sm_clock_mhz": {
+    "median": 1140.0,
+    "mean": 1194.0,
+    "min": 1140.0,
+    "max": 1410.0
+   },
+   "sm_clock_max_mhz": 1410.0,
+   "mem_clock_mhz": {
+    "median": 1593.0,
+    "mean": 1593.0,
+    "min": 1593.0,
+    "max": 1593.0
+   },
+   "temperature_c": {
+    "median": 42.0,
+    "mean": 43.8,
+    "min": 42.0,
+    "max": 52.0
+   },
+   "power_w": {
+    "median": 89.24,
+    "mean": 129.044,
+    "min": 89.24,
+    "max": 297.14
+   },
+   "utilization_pct": {
+    "median": 1.5,
+    "mean": 13.5,
+    "min": 0.0,
+    "max": 98.0
+   },
+   "pstates": [
+    "P0"
+   ],
+   "throttle_reasons": []
+  },
+  "measure": {
+   "n": 6,
+   "sm_clock_mhz": {
+    "median": 1410.0,
+    "mean": 1410.0,
+    "min": 1410.0,
+    "max": 1410.0
+   },
+   "sm_clock_max_mhz": 1410.0,
+   "mem_clock_mhz": {
+    "median": 1593.0,
+    "mean": 1593.0,
+    "min": 1593.0,
+    "max": 1593.0
+   },
+   "temperature_c": {
+    "median": 53.5,
+    "mean": 53.666666666666664,
+    "min": 53.0,
+    "max": 55.0
+   },
+   "power_w": {
+    "median": 368.105,
+    "mean": 363.34,
+    "min": 338.55,
+    "max": 376.29
+   },
+   "utilization_pct": {
+    "median": 98.5,
+    "mean": 97.5,
+    "min": 93.0,
+    "max": 99.0
+   },
+   "pstates": [
+    "P0"
+   ],
+   "throttle_reasons": []
+  },
+  "all": {
+   "n": 16,
+   "sm_clock_mhz": {
+    "median": 1275.0,
+    "mean": 1275.0,
+    "min": 1140.0,
+    "max": 1410.0
+   },
+   "sm_clock_max_mhz": 1410.0,
+   "mem_clock_mhz": {
+    "median": 1593.0,
+    "mean": 1593.0,
+    "min": 1593.0,
+    "max": 1593.0
+   },
+   "temperature_c": {
+    "median": 46.0,
+    "mean": 47.5,
+    "min": 42.0,
+    "max": 55.0
+   },
+   "power_w": {
+    "median": 184.145,
+    "mean": 216.905,
+    "min": 89.24,
+    "max": 376.29
+   },
+   "utilization_pct": {
+    "median": 15.0,
+    "mean": 45.0,
+    "min": 0.0,
+    "max": 99.0
+   },
+   "pstates": [
+    "P0"
+   ],
+   "throttle_reasons": []
+  },
+  "series_fields": [
+   "t_s",
+   "sm_clock_mhz",
+   "temperature_c",
+   "power_w",
+   "utilization_pct"
+  ],
+  "series": [
+   [
+    -4.57,
+    1140.0,
+    42.0,
+    89.57,
+    1.0
+   ],
+   [
+    -4.059,
+    1140.0,
+    42.0,
+    89.24,
+    0.0
+   ],
+   [
+    -3.558,
+    1140.0,
+    42.0,
+    89.24,
+    0.0
+   ],
+   [
+    -3.058,
+    1140.0,
+    42.0,
+    89.24,
+    0.0
+   ],
+   [
+    -2.557,
+    1140.0,
+    42.0,
+    89.24,
+    0.0
+   ],
+   [
+    -2.056,
+    1140.0,
+    42.0,
+    89.24,
+    4.0
+   ],
+   [
+    -1.554,
+    1140.0,
+    42.0,
+    89.24,
+    7.0
+   ],
+   [
+    -1.053,
+    1140.0,
+    45.0,
+    247.58,
+    23.0
+   ],
+   [
+    -0.552,
+    1410.0,
+    47.0,
+    120.71,
+    2.0
+   ],
+   [
+    -0.051,
+    1410.0,
+    52.0,
+    297.14,
+    98.0
+   ],
+   [
+    0.449,
+    1410.0,
+    53.0,
+    375.37,
+    99.0
+   ],
+   [
+    0.95,
+    1410.0,
+    53.0,
+    374.45,
+    99.0
+   ],
+   [
+    1.451,
+    1410.0,
+    53.0,
+    353.62,
+    93.0
+   ],
+   [
+    1.952,
+    1410.0,
+    54.0,
+    338.55,
+    99.0
+   ],
+   [
+    2.454,
+    1410.0,
+    55.0,
+    376.29,
+    98.0
+   ],
+   [
+    2.978,
+    1410.0,
+    54.0,
+    361.76,
+    97.0
+   ]
+  ],
+  "fields": [
+   "timestamp",
+   "clocks.sm",
+   "clocks.max.sm",
+   "clocks.mem",
+   "temperature.gpu",
+   "power.draw",
+   "utilization.gpu",
+   "pstate",
+   "clocks_event_reasons.active"
+  ],
+  "interval_ms": 500,
+  "log": "/root/hpc-capstone/E6_interconnect/results/logs/fsdp_full_model1b_p4.rank0.smi.csv"
+ },
+ "losses": [
+  11.13903522491455,
+  11.897842407226562,
+  11.455242156982422,
+  10.695806503295898,
+  9.896341323852539,
+  9.6536865234375,
+  9.289734840393066,
+  9.218631744384766,
+  8.891467094421387,
+  8.768982887268066,
+  8.43420124053955,
+  8.508753776550293,
+  8.436910629272461,
+  8.369574546813965,
+  8.339462280273438,
+  8.207752227783203,
+  8.226500511169434,
+  8.05410099029541,
+  8.150053024291992,
+  7.887704372406006,
+  7.611081123352051,
+  7.842609405517578,
+  8.08149242401123,
+  7.9046831130981445,
+  7.7473554611206055
+ ],
+ "grad_norms": [],
+ "step_times_s": [
+  0.15058014600072056,
+  0.1593494889093563,
+  0.15242243104148656,
+  0.15122585103381425,
+  0.1546591769438237,
+  0.1500285629881546,
+  0.15635700605344027,
+  0.15113358793314546,
+  0.16139614500571042,
+  0.1496844149660319,
+  0.14993221301119775,
+  0.14961352897807956,
+  0.15391682100016624,
+  0.14981820294633508,
+  0.15022408589720726,
+  0.15022793400567025,
+  0.15131310501601547,
+  0.15064440295100212,
+  0.151174149941653,
+  0.1504752238979563
+ ],
+ "grad_accum": 1,
+ "world_size": 4,
+ "tokens_per_step": 8192,
+ "memory": {
+  "peak_allocated_gb": 5.129354752,
+  "peak_reserved_gb": 6.822035456,
+  "device_used_gb": 7.99735808,
+  "device_total_gb": 85.094825984,
+  "phases_gb": {
+   "forward": {
+    "start": 3.054499328,
+    "end": 3.626564096,
+    "peak": 4.77429248
+   },
+   "backward": {
+    "start": 3.626564096,
+    "end": 4.06628096,
+    "peak": 5.129354752
+   },
+   "optimizer": {
+    "start": 4.06628096,
+    "end": 3.054499328,
+    "peak": 5.078062592
+   }
+  }
+ },
+ "model_state_bytes": {
+  "params": {
+   "cuda": 1011781632
+  },
+  "grads": {
+   "cuda": 1011781632
+  },
+  "optimizer": {
+   "cpu": 784,
+   "cuda": 2023563264
+  }
+ },
+ "params": {
+  "total": 1011781632,
+  "embedding_in": 103022592,
+  "unembedding": 103022592,
+  "per_layer": 50358272,
+  "attention_per_layer": 16785408,
+  "n_layers": 16,
+  "hidden": 2048,
+  "heads": 8,
+  "vocab": 50304,
+  "intermediate": 8192,
+  "non_embedding": 908759040
+ },
+ "checkpointing": {
+  "checkpointed_layers": 16,
+  "checkpointed_attention": 0
+ },
+ "cpu_threads": 20,
+ "prediction": {
+  "weights": 1.011781632,
+  "grads": 1.011781632,
+  "optimizer": 2.023563264,
+  "master": 0.0,
+  "transient_fwd_bwd": 0.412090368,
+  "transient_opt": 1.011781632,
+  "activations": 0.134217728,
+  "logits": 1.442316288,
+  "cpu_offloaded": 0.0,
+  "grads_live_fwd_bwd": 0.0,
+  "logits_fwd": 1.236271104,
+  "autocast_fwd": 0.0,
+  "autocast_bwd": 0.0,
+  "remat": 0.142606336,
+  "bwd_end": 5.077352448,
+  "persistent": 4.047126528,
+  "fwd_peak": 4.817924096,
+  "bwd_peak": 5.02396928,
+  "bwd_phase_peak": 5.077352448,
+  "fwd_bwd_peak": 5.077352448,
+  "opt_step_peak": 5.05890816,
+  "peak": 5.077352448,
+  "unit": "GB per GPU"
+ },
+ "timing": {
+  "median_s": 0.1508889954420738,
+  "iqr_s": 0.0026208233612123877,
+  "p25_s": 0.1501752051699441,
+  "p75_s": 0.15279602853115648,
+  "mean_s": 0.15220882392604834,
+  "std_s": 0.003242637557353157,
+  "cv": 0.021303873676394833,
+  "n": 20
+ },
+ "throughput": {
+  "tokens_per_s": 54291.56696284657,
+  "tokens_per_s_per_gpu": 13572.891740711642
+ },
+ "flops": {
+  "model_per_token": 6257860608.0,
+  "hardware_per_token": 7600824320.0,
+  "peak_key": "bf16",
+  "peak_tflops": {
+   "datasheet": 312.0,
+   "calibrated": 269.56714125354296
+  },
+  "mfu_datasheet": 0.2722348223104101,
+  "hfu_datasheet": 0.33065758216515445,
+  "mfu_calibrated": 0.31508760365181043,
+  "hfu_calibrated": 0.3827067540791093
+ },
+ "per_rank": [
+  {
+   "memory": {
+    "peak_allocated_gb": 5.129354752,
+    "peak_reserved_gb": 6.822035456,
+    "device_used_gb": 7.99735808,
+    "device_total_gb": 85.094825984,
+    "phases_gb": {
+     "forward": {
+      "start": 3.054499328,
+      "end": 3.626564096,
+      "peak": 4.77429248
+     },
+     "backward": {
+      "start": 3.626564096,
+      "end": 4.06628096,
+      "peak": 5.129354752
+     },
+     "optimizer": {
+      "start": 4.06628096,
+      "end": 3.054499328,
+      "peak": 5.078062592
+     }
+    }
+   },
+   "state": {
+    "params": {
+     "cuda": 1011781632
+    },
+    "grads": {
+     "cuda": 1011781632
+    },
+    "optimizer": {
+     "cpu": 784,
+     "cuda": 2023563264
+    }
+   }
+  },
+  {
+   "memory": {
+    "peak_allocated_gb": 5.129354752,
+    "peak_reserved_gb": 6.822035456,
+    "device_used_gb": 7.99735808,
+    "device_total_gb": 85.094825984,
+    "phases_gb": {
+     "forward": {
+      "start": 3.054499328,
+      "end": 3.626564096,
+      "peak": 4.77429248
+     },
+     "backward": {
+      "start": 3.626564096,
+      "end": 4.06628096,
+      "peak": 5.129354752
+     },
+     "optimizer": {
+      "start": 4.06628096,
+      "end": 3.054499328,
+      "peak": 5.078062592
+     }
+    }
+   },
+   "state": {
+    "params": {
+     "cuda": 1011781632
+    },
+    "grads": {
+     "cuda": 1011781632
+    },
+    "optimizer": {
+     "cpu": 784,
+     "cuda": 2023563264
+    }
+   }
+  },
+  {
+   "memory": {
+    "peak_allocated_gb": 5.129354752,
+    "peak_reserved_gb": 6.822035456,
+    "device_used_gb": 7.99735808,
+    "device_total_gb": 85.094825984,
+    "phases_gb": {
+     "forward": {
+      "start": 3.054499328,
+      "end": 3.626564096,
+      "peak": 4.77429248
+     },
+     "backward": {
+      "start": 3.626564096,
+      "end": 4.06628096,
+      "peak": 5.129354752
+     },
+     "optimizer": {
+      "start": 4.06628096,
+      "end": 3.054499328,
+      "peak": 5.078062592
+     }
+    }
+   },
+   "state": {
+    "params": {
+     "cuda": 1011781632
+    },
+    "grads": {
+     "cuda": 1011781632
+    },
+    "optimizer": {
+     "cpu": 784,
+     "cuda": 2023563264
+    }
+   }
+  },
+  {
+   "memory": {
+    "peak_allocated_gb": 5.129354752,
+    "peak_reserved_gb": 6.822035456,
+    "device_used_gb": 7.99735808,
+    "device_total_gb": 85.094825984,
+    "phases_gb": {
+     "forward": {
+      "start": 3.054499328,
+      "end": 3.626564096,
+      "peak": 4.77429248
+     },
+     "backward": {
+      "start": 3.626564096,
+      "end": 4.06628096,
+      "peak": 5.129354752
+     },
+     "optimizer": {
+      "start": 4.06628096,
+      "end": 3.054499328,
+      "peak": 5.078062592
+     }
+    }
+   },
+   "state": {
+    "params": {
+     "cuda": 1011781632
+    },
+    "grads": {
+     "cuda": 1011781632
+    },
+    "optimizer": {
+     "cpu": 784,
+     "cuda": 2023563264
+    }
+   }
+  }
+ ],
+ "env": {
+  "git_commit": "5d1666157d476072aae749294fc9af16cc299b13",
+  "git_dirty": true,
+  "pod_id": "xz60d4jibj3lac",
+  "pod_type": "4xA100-SXM4-80GB",
+  "hostname": "6676ff75eaf0",
+  "python": "3.12.3",
+  "torch": "2.9.1+cu128",
+  "cuda": "12.8",
+  "cpu_threads_per_process": 20,
+  "runpod_cpu_count": "96",
+  "runpod_mem_gb": "471",
+  "calibration_file": "/root/hpc-capstone/hardware/4xA100-SXM4-80GB/xz60d4jibj3lac/calibration.json",
+  "pytorch_alloc_conf": null,
+  "transformers": "4.57.6",
+  "gpu_name": "NVIDIA A100-SXM4-80GB",
+  "gpu_mem_gb": 85.09,
+  "gpu_count": 4,
+  "cudnn": 91002,
+  "nccl": "2.27.5",
+  "nvidia_smi": "595.112.07, 1410 MHz, 1410 MHz, 46, 500.00 W, 4, 16"
+ }
+}

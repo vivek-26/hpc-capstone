@@ -1,0 +1,21 @@
+{
+ "model": "pythia-1b",
+ "precision": "bf16_amp",
+ "checkpointing": "full",
+ "seq_len": 2048,
+ "micro_batch": 1,
+ "grad_accum": 4,
+ "warmup_steps": 5,
+ "measure_steps": 20,
+ "alloc_conf": "expandable_segments:True",
+ "memory_cap_gb": 24.6,
+ "parallel": "fsdp_full",
+ "experiment": "E6_interconnect",
+ "name": "weak_fsdp_full_p4_r2",
+ "out_dir": "E6_interconnect/results",
+ "profile_dir": "E6_interconnect/profiles",
+ "tags": {
+  "variant": "weak_fsdp_full",
+  "nproc": 4
+ }
+}
