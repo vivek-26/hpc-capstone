@@ -18,7 +18,7 @@ memory budget, and how much throughput is given up to get there?*
 
 == Objectives <sec:objectives>
 
-The project brief (Option 6) asks to investigate mixed precision, gradient checkpointing, gradient
+The project brief asks to investigate mixed precision, gradient checkpointing, gradient
 accumulation and FSDP/ZeRO to reduce memory requirements and enable larger-model training. The project
 turned this into four measurable objectives:
 
