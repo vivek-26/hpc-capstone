@@ -90,7 +90,7 @@ with $N$ the non-embedding parameters, $L$ layers, $h$ the hidden size, $s$ the 
 second term is attention) and $P_"peak"$ the dense datasheet peak of the precision used (165.2 TFLOP/s BF16
 and 82.6 FP32 on an RTX 4090; 312 BF16 on an A100). *Hardware FLOPs utilisation* (HFU) also counts the
 forward work that checkpointing recomputes, as actually executed (@sec:p-checkpointing). Further metrics:
-memory saved per percent of throughput lost; cost per million tokens at the pod's hourly price; strong
+memory saved per percent of throughput lost; cost per million tokens at the pod's hourly price (@tab:cost); strong
 and weak scaling efficiency; and the Karp–Flatt serial fraction @karp1990measuring.
 
 == Pre-modification performance <sec:pre>

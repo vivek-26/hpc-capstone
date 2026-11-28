@@ -69,6 +69,54 @@ weights and no drift, from AMP + checkpointing + 8-bit AdamW (13.3 GB, 13,451 to
 (21.8 GB, 16,197 tokens/s). With pure BF16, which drifts, it reaches 20,423 tokens/s at MFU 0.77, the fastest
 single-GPU configuration of the project. FP32 is dominated by every other configuration.
 
+*What it costs.* The course's cost view is that the bill is $p dot T(p)$, GPU-hours, not wall time
+@course-week5. @tab:cost turns throughput into dollars per million training tokens at Runpod's on-demand price
+per GPU-hour (\$0.89 for an RTX 4090, \$2.19 for an A100 SXM; `common/analysis.py`).
+
+#figure(
+  caption: caption-for([Cost per million training tokens: price per GPU-hour × GPUs ÷ tokens per hour. On-demand
+    list prices read from Runpod at the start of the project; the A100s are billed in full although capped at
+    24.6 GB. Pythia-1B unless stated (`E0_baseline/results/summary.md`, `E4_composition/results/summary_gb24.md`,
+    `E5_sharding_scaling/results/scaling.md`, `E6_interconnect/results/scaling.md`,
+    `E7_max_model/results/offload.md`).], [Cost per million training tokens]),
+  table(
+    columns: (1.6fr, auto, auto, auto),
+    align: (left, left, right, right),
+    table.header[configuration][GPUs][tokens/s][\$ / M tokens],
+    table.cell(colspan: 4)[_One GPU (E0, E4; global batch 24 unless stated)_],
+    [FP32 + AdamW, micro-batch 1, no accumulation (baseline)], [1× RTX 4090], [5,230], [0.047],
+    [FP32 + AdamW], [1× RTX 4090], [6,160], [0.040],
+    [AMP + fused AdamW (fastest without drift)], [1× RTX 4090], [16,197], [0.015],
+    [pure BF16 + 8-bit AdamW (drifts)], [1× RTX 4090], [19,958], [0.012],
+    table.cell(colspan: 4)[_Strong scaling, global batch 8, AMP + full checkpointing (E5, E6)_],
+    [DDP, $p = 1$], [1× RTX 4090], [12,627], [0.020],
+    [DDP, $p = 4$, PCIe], [4× RTX 4090], [2,990], [0.33],
+    [DDP, $p = 1$], [1× A100], [15,989], [0.038],
+    [DDP, $p = 4$, NVLink], [4× A100], [53,207], [0.046],
+    [FSDP grad-op, $p = 4$, NVLink], [4× A100], [60,068], [0.041],
+    table.cell(colspan: 4)[_Largest models (E7)_],
+    [Pythia-6.9B, FSDP full + pure BF16], [4× A100], [11,700], [0.21],
+    [Pythia-6.9B, FSDP full + CPU offload], [4× A100], [995], [2.4],
+    [Pythia-12B, FSDP full + CPU offload], [4× A100], [628], [3.9],
+    [Pythia-12B, FSDP full + CPU offload], [1× A100], [28.6], [21],
+  ),
+) <tab:cost>
+
+Four observations follow from it:
+
+- *On one GPU the memory techniques also cut the bill.* At the same global batch, AMP + fused AdamW trains
+  Pythia-1B for 2.6 times less than FP32 (0.015 against 0.040 \$ per million tokens), with the same numerics.
+- *On PCIe, more GPUs cost more and deliver less.* DDP on four RTX 4090s costs 17 times as much per token as on
+  one, because four GPUs are billed for a quarter of the throughput. On NVLink the same step from one to four
+  GPUs costs 11–20% more per token and is 3.3–3.6 times faster: sharding buys time, nearly at cost.
+- *The faster GPU was the more expensive one per token.* One A100 costs 2.5 times an RTX 4090 per hour but ran
+  this job only 1.27 times faster (@sec:p-interconnect), so its tokens cost 1.9 times as much. It pays for
+  itself only where the RTX 4090 cannot follow: NVLink for scaling, and memory.
+- *Offload's slowdown is its price.* At 6.9B, offload is 12 times slower than pure-BF16 FSDP on the same GPUs,
+  and so 12 times more expensive per token. Training 12B on a single GPU works, but at \$21 per million tokens.
+
+In total the project used about \$26 of GPU time (@sec:hw-variation).
+
 == Scaling <sec:scaling-results>
 
 The same configurations behaved in opposite ways on the two interconnects (@tab:scaling):
