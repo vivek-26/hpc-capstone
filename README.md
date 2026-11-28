@@ -42,7 +42,7 @@ E0_baseline/ ... E7_max_model/   one folder per experiment:
   analyze.py       results/ -> plots/ + results/*.md (run on the Mac)
   results/         one JSON per run (+ logs/, probes/); profiles/ small traces (raw/ gitignored)
 hardware/          per pod type and pod ID: specs, topology, calibration, collective bandwidth
-report/            build_figures.py (cross-experiment figures), report.md, slides/
+report/            the report (main.typ + sections/, built by build.sh), build_figures.py (cross-experiment figures), slides/
 scripts/           capture_hardware, push/pull code & results, sync to volume, stop pod, pod_env.sh
 smoke/             GPU smoke test for a new pod type (run.sh + pass/fail check)
 setup.sh           pod bootstrap (packages, data, nsys, threads, calibration)
