@@ -1,0 +1,22 @@
+{
+ "precision": "bf16_amp",
+ "checkpointing": "full",
+ "seq_len": 2048,
+ "micro_batch": 1,
+ "grad_accum": 1,
+ "warmup_steps": 2,
+ "measure_steps": 5,
+ "alloc_conf": "expandable_segments:True",
+ "memory_cap_gb": 24.6,
+ "parallel": "fsdp_offload",
+ "model": "pythia-6.9b",
+ "experiment": "E7_max_model",
+ "name": "fsdp_offload_model6p9b_p1",
+ "out_dir": "E7_max_model/results",
+ "profile_dir": "E7_max_model/profiles",
+ "tags": {
+  "variant": "fsdp_offload",
+  "nproc": 1,
+  "grid_model": "pythia-6.9b"
+ }
+}

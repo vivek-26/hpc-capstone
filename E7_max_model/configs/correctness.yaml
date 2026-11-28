@@ -1,0 +1,36 @@
+experiment: E7_max_model
+description: >
+  E7: the two code paths E7 relies on that never ran on a GPU before, checked
+  before the ladder trusts them. Pythia runs, global batch 4, 10 steps, grad norm recorded.
+  (1) Pure BF16 under FSDP (MixedPrecisionPolicy() with BF16 parameters: gathers and the gradient
+  reduce-scatter in BF16) and under FSDP + CPU offload (BF16 AdamW on the CPU), against pure BF16 on
+  one GPU on the same sequences and initial weights (Pythia-160M), with a noise-floor repeat.
+  Expected: within a few times the floor (BF16 reduction order), as E5's AMP FSDP runs (3-6x).
+  (2) CPU offload at scale: Pythia-2.8B at p = 4, FSDP + offload (AdamW on the CPU, FP32) against
+  FSDP full (AdamW on the GPU) on the same job, with a repeat of FSDP full as the floor. Offload
+  moves where the optimizer runs, not the math: expected at the floor (CPU vs GPU float rounding).
+  The single-GPU runs ignore --nproc. run.sh runs this file at the largest p.
+nproc: 4
+base:
+  model: pythia-160m
+  precision: bf16_pure
+  checkpointing: full
+  seq_len: 2048
+  micro_batch: 1
+  global_batch_seqs: 4
+  warmup_steps: 0
+  measure_steps: 10
+  record_grad_norm: true
+  phase_memory: false
+  alloc_conf: "expandable_segments:True"
+  memory_cap_gb: 24.6
+variants:
+  # (1) pure BF16: one GPU vs FSDP vs FSDP + offload (Pythia-160M)
+  - {name: corr_pure_single, parallel: none}
+  - {name: corr_pure_single_repeat, parallel: none}            # noise floor
+  - {name: corr_pure_fsdp_full, parallel: fsdp_full}
+  - {name: corr_pure_fsdp_offload, parallel: fsdp_offload}
+  # (2) CPU offload at scale (Pythia-2.8B, BF16 AMP): optimizer on the CPU vs on the GPU
+  - {name: corr_amp_2p8b_fsdp_full, model: pythia-2.8b, precision: bf16_amp, parallel: fsdp_full}
+  - {name: corr_amp_2p8b_fsdp_full_repeat, model: pythia-2.8b, precision: bf16_amp, parallel: fsdp_full}
+  - {name: corr_amp_2p8b_fsdp_offload, model: pythia-2.8b, precision: bf16_amp, parallel: fsdp_offload}

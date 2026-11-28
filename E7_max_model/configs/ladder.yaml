@@ -1,0 +1,51 @@
+experiment: E7_max_model
+description: >
+  E7: the largest Pythia model each multi-GPU configuration can
+  train with BF16 + full checkpointing + sharding (+ CPU offload), every GPU capped at 24.6 GB of
+  caching-allocator memory (memory_cap_gb: what an RTX 4090's allocator reaches, as E6), so "fits"
+  means "fits on 24 GB cards". Micro-batch 1, seq 2048, no accumulation (global batch = p sequences).
+  The ladder comes from full runs, not a search (E4's decision): each configuration runs
+  its largest predicted-fitting rung and its first predicted-OOM rung, so every boundary is measured
+  on both sides by full-length runs (E3: a near-limit run can fail at step 5). Every boundary has
+  >= 3 GB of predicted margin on both sides (tests/test_e7.py), so outcomes test the model, not luck.
+  run.sh calls this file once per p in $NPROCS; `nproc_in` gives each p its own rungs:
+    p = 4, every sharding mode: DDP 1B | 1.4B, ZeRO-1 1.4B | 2.8B, FSDP grad-op 2.8B | 6.9B,
+           FSDP full 2.8B | 6.9B, FSDP full + pure BF16 6.9B | 12B (no offload: 17.1 GB predicted)
+    p = 1, 2, 4 for FSDP full, AMP and pure BF16: the largest model doubles with p (16/p and 8/p
+           B/param of model state): AMP 1B, 1.4B, 2.8B; pure BF16 1.4B, 2.8B, 6.9B
+    CPU offload (AMP) at p = 1 and 4: 6.9B and 12B (the top of the Pythia family) both fit on the
+           GPU (~2.8 / 3.3 GB); the limit is host RAM (16 B/param: 110 / 190 GB in total), so the
+           pod needs >= 250 GB (setup.sh --min-ram-gb 250). Fewer steps: the CPU AdamW step takes
+           seconds (E5: 0.9 s for 1B at p = 4).
+  expandable_segments on every run (since E4). FSDP runs use foreach AdamW (common/parallel.py).
+nproc: 4
+run_timeout_s: 2400
+base:
+  precision: bf16_amp
+  checkpointing: full
+  seq_len: 2048
+  micro_batch: 1
+  grad_accum: 1
+  warmup_steps: 3
+  measure_steps: 10
+  alloc_conf: "expandable_segments:True"
+  memory_cap_gb: 24.6
+variants:
+  # ---- p = 4: every sharding mode, largest predicted fit | first predicted OOM ------------------------
+  - {name: ddp, parallel: ddp, nproc_in: [4], grid: {model: [pythia-1b, pythia-1.4b]}}
+  - {name: zero1, parallel: zero1, nproc_in: [4], grid: {model: [pythia-1.4b, pythia-2.8b]}}
+  - {name: fsdp_grad_op, parallel: fsdp_grad_op, nproc_in: [4], grid: {model: [pythia-2.8b, pythia-6.9b]}}
+  # ---- FSDP full (ZeRO-3), BF16 AMP: 16/p B/param of model state ------------------------------------
+  - {name: fsdp_full, parallel: fsdp_full, nproc_in: [1], grid: {model: [pythia-1b, pythia-1.4b]}}
+  - {name: fsdp_full, parallel: fsdp_full, nproc_in: [2], grid: {model: [pythia-1.4b, pythia-2.8b]}}
+  - {name: fsdp_full, parallel: fsdp_full, nproc_in: [4], grid: {model: [pythia-2.8b, pythia-6.9b]}}
+  # ---- FSDP full, pure BF16 (weights, gradients, Adam moments in BF16): 8/p B/param -----------------
+  - {name: fsdp_full_pure, parallel: fsdp_full, precision: bf16_pure, nproc_in: [1],
+     grid: {model: [pythia-1.4b, pythia-2.8b]}}
+  - {name: fsdp_full_pure, parallel: fsdp_full, precision: bf16_pure, nproc_in: [2],
+     grid: {model: [pythia-2.8b, pythia-6.9b]}}
+  - {name: fsdp_full_pure, parallel: fsdp_full, precision: bf16_pure, nproc_in: [4],
+     grid: {model: [pythia-6.9b, pythia-12b]}}
+  # ---- FSDP full + CPU offload (ZeRO-3 + offload), BF16 AMP: GPU holds activations, logits, the root -----
+  - {name: fsdp_offload, parallel: fsdp_offload, nproc_in: [1, 4], warmup_steps: 2, measure_steps: 5,
+     grid: {model: [pythia-6.9b, pythia-12b]}}

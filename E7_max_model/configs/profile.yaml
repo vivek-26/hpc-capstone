@@ -1,0 +1,26 @@
+experiment: E7_max_model
+description: >
+  E7: where the time goes at the largest model, for the two ways of training
+  Pythia-6.9B on four 24 GB GPUs: FSDP full + pure BF16 (everything on the GPU) and FSDP full + CPU
+  offload, BF16 AMP (weights, gradients and AdamW on the CPU). torch.profiler (wait 1, warmup 2,
+  active 3) on every rank; the GPU idle time of the offload run is the CPU AdamW step and the
+  host-device copies (E5 finding: ~0.9 s of CPU AdamW on 1B at p = 4). Not used for timing
+  (the ladder's runs are). Same cap and allocator settings as the ladder.
+nproc: 4
+out_subdir: profiling
+run_timeout_s: 1800
+base:
+  model: pythia-6.9b
+  checkpointing: full
+  seq_len: 2048
+  micro_batch: 1
+  grad_accum: 1
+  warmup_steps: 0
+  measure_steps: 6
+  torch_profile: true
+  phase_memory: false
+  alloc_conf: "expandable_segments:True"
+  memory_cap_gb: 24.6
+variants:
+  - {name: prof_fsdp_full_pure, parallel: fsdp_full, precision: bf16_pure}
+  - {name: prof_fsdp_offload, parallel: fsdp_offload, precision: bf16_amp}

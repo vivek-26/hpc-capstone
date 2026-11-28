@@ -1,0 +1,22 @@
+{
+ "precision": "bf16_amp",
+ "checkpointing": "full",
+ "seq_len": 2048,
+ "micro_batch": 1,
+ "grad_accum": 1,
+ "warmup_steps": 3,
+ "measure_steps": 10,
+ "alloc_conf": "expandable_segments:True",
+ "memory_cap_gb": 24.6,
+ "parallel": "fsdp_full",
+ "model": "pythia-1.4b",
+ "experiment": "E7_max_model",
+ "name": "fsdp_full_model1p4b_p1",
+ "out_dir": "E7_max_model/results",
+ "profile_dir": "E7_max_model/profiles",
+ "tags": {
+  "variant": "fsdp_full",
+  "nproc": 1,
+  "grid_model": "pythia-1.4b"
+ }
+}
