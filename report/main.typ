@@ -12,10 +12,10 @@
   title: [Memory-Efficient Training \ of Large Neural Networks],
   short-title: [Memory-Efficient Training of Large Neural Networks],
   subtitle: [How large a model fits on a fixed GPU memory budget, and what it costs in throughput],
-  course: [HPC Capstone Project · Option 6],
+  course: [HPC Capstone Project],
   institution: [IIT Bombay · ePGD],
   authors: (
-    (name: "Vivek Kumar", id: "EO ID x2vik929"),
+    (name: "Vivek Kumar", id: "EO ID: x2vik929"),
   ),
   date: [December 2026],
   abstract: [
