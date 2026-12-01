@@ -251,7 +251,6 @@ an optimizer-in-backward). Limitations: one model, one sequence length (2048: th
 transfer to short sequences), one run per configuration (CV ≤ 0.7% except 1.3% at 1×24, where every 4th step is
 ~0.12 s slower; the median is unaffected), the micro-batch-4 point needs `expandable_segments`, and the
 profiler numbers come from separate profiled runs (6 sequences per step). The host CPU was slower than on
-earlier pods; all comparisons here are within this pod. Raw traces (2 torch.profiler traces) are in
-`profiles/raw/` on the Mac (gitignored) and on the global volume under
-`hpc-capstone/E3_grad_accumulation/profiles/raw/`; link a Drive copy here before submission. The first, no-op
+earlier pods; all comparisons here are within this pod. Raw files (2 torch.profiler traces, micro-batch 1 and 6) are not in the repository (`profiles/raw/` is gitignored); they are
+archived on Google Drive: [E3 raw traces](https://drive.google.com/drive/folders/1VlHQIuGX4COVjlzPUIvsZX9RvkDEB0S0). To regenerate the profile figures from them, copy that folder to `profiles/raw/` and run `analyze.py`. The first, no-op
 `expandable_segments` attempt is kept in `results/invalid_alloc_conf/` (not read by `analyze.py`).

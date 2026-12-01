@@ -394,5 +394,5 @@ stable clocks; profiles cover p = 4 only and rank 0; the FSDP end-of-backward co
 traced to tensors in a snapshot; DDP's double gradient copy is inferred from exact byte counts, not a
 snapshot. The exposed-communication numbers were first computed with each profiler step counted twice
 (CPU and GPU step marks); fixed in `common/trace_analysis.py` and recomputed from the raw traces
-before this write-up. Raw bulky files (traces, Nsight reports) are on the Runpod global volume under
-`hpc-capstone/E5_sharding_scaling/profiles/raw/`; link a Drive copy here before submission.
+before this write-up. Raw files (torch.profiler traces per mode and rank, Nsight Systems reports) are not in the repository (`profiles/raw/` is gitignored); they are
+archived on Google Drive: [E5 raw traces](https://drive.google.com/drive/folders/16dshtCr468N7L3Egn78BHFtOUY9Pi0hE). To regenerate the profile figures from them, copy that folder to `profiles/raw/` and run `analyze.py`.

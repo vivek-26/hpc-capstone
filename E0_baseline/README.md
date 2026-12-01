@@ -188,6 +188,5 @@ step's 4 B/param temporary, which sets the peak at 1B. With both corrected (22 N
 every E0 peak within 0.05 GB. The FP32 step is GPU-bound and spends 28% of its kernel time in attention at a
 quarter of the roof, which mixed precision should fix. Limitations: one pod and one sequence length;
 pod 4's calibrated FP32 ceiling understates achievable GEMM throughput (quote datasheet MFU; fixed for later pods); the
-1.4B result is a single OOM, not a measured breakdown. Raw files (trace, memory snapshot + HTML viewer)
-are on the global volume under `hpc-capstone/E0_baseline/profiles/raw/`; link a Drive copy here before
-submission.
+1.4B result is a single OOM, not a measured breakdown. Raw files (torch.profiler trace, CUDA memory snapshot + HTML viewer) are not in the repository (`profiles/raw/` is gitignored); they are
+archived on Google Drive: [E0 raw traces](https://drive.google.com/drive/folders/15L62-SiEcl-o6G6D-nxUj8OO0dKkKLGY). To regenerate the profile figures from them, copy that folder to `profiles/raw/` and run `analyze.py`.

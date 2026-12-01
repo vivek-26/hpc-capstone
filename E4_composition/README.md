@@ -397,6 +397,5 @@ but one within 0.27 GB, before the run (all within 0.23 GB after refining the BF
 on these runs). Limitations: one pod and one sequence length; correctness is
 500 steps on 160M (drift over a full training run is larger); chunked cross-entropy, `fp16_amp` and
 FP8 were not tested; the memory model's BF16-weight constants are fitted on E1/E4 (§7 point 9), and
-the cause of the smaller loss footprint is not identified. Raw files (traces) are on the Runpod global volume under
-`hpc-capstone/E4_composition/profiles/raw/` and on the Mac in `E4_composition/profiles/raw/`; link a
-Drive copy here before submission.
+the cause of the smaller loss footprint is not identified. Raw files (torch.profiler traces of four combinations) are not in the repository (`profiles/raw/` is gitignored); they are
+archived on Google Drive: [E4 raw traces](https://drive.google.com/drive/folders/1fC-NM2ayghfWd6KQFPk7Ij-BAOiNWr64). To regenerate the profile figures from them, copy that folder to `profiles/raw/` and run `analyze.py`.

@@ -222,5 +222,5 @@ attention kernel was not profiled). The calibrated FP32 ceiling (54.2 TFLOP/s, b
 still exceeded by the model's own FP32 GEMMs (up to 57.1 TFLOP/s, 105%). The calibration probably runs the
 card deeper into its power cap than the mixed training workload does, so the FP32 "calibrated" MFU
 (0.53–0.60) overstates efficiency, and the datasheet MFU is the one to quote.
-Raw files (6 torch.profiler traces, 212 MB) are in `profiles/raw/` on the Mac (gitignored) and on the
-global volume under `hpc-capstone/E1_precision/profiles/raw/`. Link a Drive copy here before submission.
+Raw files (6 torch.profiler traces, one per precision mode) are not in the repository (`profiles/raw/` is gitignored); they are
+archived on Google Drive: [E1 raw traces](https://drive.google.com/drive/folders/1abyMcZsmIjQ_yu5kBkRjHtYsr0S3U_8x). To regenerate the profile figures from them, copy that folder to `profiles/raw/` and run `analyze.py`.

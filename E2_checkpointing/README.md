@@ -244,6 +244,5 @@ peak within 0.2 GB; it over-predicted checkpointed runs at large micro-batches b
 autocast's weight copies alive in backward. Refined after the run (`common/memory_model.py`), it predicts every peak of E0–E2
 within 0.31 GB. Limitations: one pod, one model, one sequence length; profiles only at micro-batch 1; a single
 run per configuration (CV ≤ 0.2%, so differences ≥ 1% are real; `every4` vs `full` at the max-batch point,
-14,697 vs 14,411, is 2%; the `every4` run completed on the default allocator only in 1 of 3 attempts). Raw files (3 torch.profiler traces, 2 Nsight
-Systems reports, 107 MB) are in `profiles/raw/` on the Mac (gitignored) and on the global volume under
-`hpc-capstone/E2_checkpointing/profiles/raw/`; link a Drive copy here before submission.
+14,697 vs 14,411, is 2%; the `every4` run completed on the default allocator only in 1 of 3 attempts). Raw files (3 torch.profiler traces, 2 Nsight Systems reports) are not in the repository (`profiles/raw/` is gitignored); they are
+archived on Google Drive: [E2 raw traces](https://drive.google.com/drive/folders/1i-n51fKd88k-7wke_XyuHlz4vixuKswM). To regenerate the profile figures from them, copy that folder to `profiles/raw/` and run `analyze.py`.

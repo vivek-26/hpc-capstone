@@ -329,6 +329,5 @@ Limitations: one pod per interconnect, with different GPUs (efficiencies and fra
 times); the 24.6 GB cap limits the allocator, not bandwidth or caches; NCCL at its defaults on both pods (`RING_LL`
 everywhere; E5's 4090 `NCCL_PROTO=Simple` / SHM check is still open, E5 README §8); full checkpointing adds ~14%
 compute on both sides, which flatters efficiency; profiles cover p = 4, rank 0; the NVLink placeholder and the
-A100 compute terms were estimates (stated in §2, replaced by measurements here). Raw bulky files (traces,
-Nsight reports) are on the Runpod global volume under `hpc-capstone/E6_interconnect/profiles/raw/` and in
-`E6_interconnect/profiles/raw/` on the Mac; link a Drive copy here before submission.
+A100 compute terms were estimates (stated in §2, replaced by measurements here). Raw files (torch.profiler traces per mode and rank, Nsight Systems reports) are not in the repository (`profiles/raw/` is gitignored); they are
+archived on Google Drive: [E6 raw traces](https://drive.google.com/drive/folders/1ShdcRKqnqeuzujfwWYPvF6j1XPREzGuC). To regenerate the profile figures from them, copy that folder to `profiles/raw/` and run `analyze.py`.
