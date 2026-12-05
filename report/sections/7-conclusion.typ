@@ -7,7 +7,7 @@
 The four objectives of @sec:objectives were met:
 
 + *Memory saved per technique* was predicted before every run and measured. Model state matched the
-  bytes-per-parameter formulas exactly (16 for FP32 and AMP, 8 for pure BF16, $4 + 12 \/ p$ for ZeRO-1, $16 \/ p$
+  bytes-per-parameter formulas exactly (16 for FP32 and AMP, 8 for pure BF16, $8 + 8 \/ p$ for ZeRO-1, $16 \/ p$
   for FSDP), and the model predicted every out-of-memory boundary of E3 and E7 and all but one (a run
   predicted exactly at the limit) of E4.
 + *Throughput cost* was measured for every technique and explained by profiles: from a 2.02× gain (BF16 AMP) to a

@@ -28,7 +28,8 @@ micro-batch 1, **BF16 AMP + full checkpointing**, foreach AdamW (FSDP has no fus
   is E5's memory headline: the same model E4 could only fit with fused or 8-bit AdamW fits under
   ZeRO-1 with foreach AdamW and FP32 master weights.
 - **Model state per GPU follows the ZeRO formulas** (`model_state.png`): 16 B/param for DDP,
-  4 + 12/p for ZeRO-1 (12.14 / 10.12 GB on 1B at p = 2 / 4), 16/p for FSDP (8.09 / 4.05), 0 on the
+  8 + 8/p for ZeRO-1 (12.14 / 10.12 GB on 1B at p = 2 / 4: only Adam's 8 B is sharded, the FP32
+  weights and gradients stay replicated), 16/p for FSDP (8.09 / 4.05), 0 on the
   GPU with offload (16/p on the host).
 - **Which moment sets the peak** (`results/phases.md`) changes with the mode. DDP: the optimizer
   step (persistent 16.19 + foreach temporary 4.05 = 20.24); with fused AdamW the forward peak
@@ -228,7 +229,7 @@ Peak allocated GB, as-run prediction in parentheses where it differs by > 0.05 G
   predicted. FSDP full cuts Pythia-1B from 20.25 to 5.12 GB per GPU at p = 4 (4.0×); offload to ~2 GB
   at any p.
 - **Model state per GPU is exactly the ZeRO formulas** (`plots/model_state.png`, counted from the
-  tensors): 16.19 GB (DDP), 12.14 / 10.13 (ZeRO-1, 4 + 12/p B/param), 8.09 / 4.05 (FSDP, 16/p), 0 on
+  tensors): 16.19 GB (DDP), 12.14 / 10.13 (ZeRO-1, 8 + 8/p B/param), 8.09 / 4.05 (FSDP, 16/p), 0 on
   the GPU with offload (the optimizer state, 8/p B/param, on the host).
 - **The as-run model was exact for DDP, ZeRO-1 and FSDP at p = 2 (≤ 0.06 GB)** and 0.3–0.46 GB high
   where FSDP's own working set sets the peak (offload; p = 4); refined in §7.2. With the refined model

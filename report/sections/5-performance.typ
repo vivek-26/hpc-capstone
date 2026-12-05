@@ -400,7 +400,8 @@ speed-up $S$ @karp1990measuring.
 === Sharding on PCIe RTX 4090s (E5) <sec:p-sharding>
 
 *Memory: exactly the ZeRO formulas* (@fig:e5-memory). Model state counted from the tensors is 16 B/param
-for DDP, $4 + 12 \/ p$ for ZeRO-1 and $16 \/ p$ for FSDP full, to within 0.06 GB. This is the course's
+for DDP, $8 + 8 \/ p$ for ZeRO-1 (only Adam's 8 B is sharded; the FP32 weights and gradients stay replicated)
+and $16 \/ p$ for FSDP full, to within 0.06 GB. This is the course's
 point that "memory per GPU does not fall with DDP, unless you shard" @course-week5, measured: FSDP full cuts
 Pythia-1B from 20.25 to 5.12 GB per GPU at $p = 4$, and CPU offload to about 2 GB at any $p$. *DDP cannot
 train 1.4B on 24 GB, with or without fused AdamW; every sharded mode can.*

@@ -138,7 +138,7 @@ well as time:
 | Fused AdamW | [`common/precision.py`](common/precision.py) | removes the foreach AdamW's 4 B/param step temporary |
 | 8-bit AdamW (bitsandbytes) | [`common/precision.py`](common/precision.py) | Adam moments 2.03 B instead of 8 (≈ 10 B total in FP32) |
 | DDP | [`common/parallel.py`](common/parallel.py) | 16 B, replicated |
-| ZeRO-1 (`ZeroRedundancyOptimizer`) | [`common/parallel.py`](common/parallel.py) | 4 + 12/p B |
+| ZeRO-1 (`ZeroRedundancyOptimizer`) | [`common/parallel.py`](common/parallel.py) | 8 + 8/p B (Adam state sharded; FP32 weights and gradients replicated) |
 | FSDP2 `grad-op` (≈ ZeRO-2) / `full` (ZeRO-3) | [`common/parallel.py`](common/parallel.py) | full: 16/p B |
 | FSDP full + CPU offload | [`common/parallel.py`](common/parallel.py) | ≈ 0 on the GPU (state in pinned host RAM) |
 

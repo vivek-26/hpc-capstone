@@ -31,7 +31,8 @@ first-order effect the memory model starts from.
 #figure(
   caption: caption-for([Model state in bytes per parameter by precision mode and optimizer (one GPU), and per GPU by
     sharding mode at $p$ GPUs (`common/precision.py`, `common/parallel.py`). The foreach AdamW step adds a
-    temporary on top (4 B/param on FP32 parameters).], [Model state per parameter by technique]),
+    temporary on top (4 B/param on FP32 parameters). ZeRO-1 is $8 + 8 \/ p$ here because AMP keeps FP32 weights
+    and gradients; the ZeRO paper's #box[$4 + 12 \/ p$] assumes 16-bit weights and gradients.], [Model state per parameter by technique]),
   table(
     columns: (auto, 1fr, auto),
     align: (left, left, right),
@@ -41,7 +42,7 @@ first-order effect the memory model starts from.
     [pure BF16], [BF16 weights 2 + BF16 gradients 2 + BF16 Adam 4], [8],
     [8-bit AdamW], [Adam moments in 8 bits with block scales (2.03 instead of 8)], [≈ 10 (FP32)],
     [DDP], [everything replicated on every GPU], [16],
-    [ZeRO-1], [optimizer state sharded], [$4 + 12 \/ p$],
+    [ZeRO-1], [Adam state sharded; FP32 weights and gradients replicated], [$8 + 8 \/ p$],
     [FSDP full (ZeRO-3)], [weights, gradients and optimizer state sharded], [$16 \/ p$],
     [FSDP + CPU offload], [sharded state kept in host memory; GPU holds working copies], [≈ 0 (on the GPU)],
   ),
