@@ -3,6 +3,8 @@
 > Status: **run 24 Nov 2026** (pod `cxugow1fr9kffr`, 4× A100 SXM 80 GB; prepared and run the same day).
 > Sections 1–5 were written before the run; sections 6–8 from `results/` and `plots/` afterwards.
 
+> Figures: the images in this README are in [`plots/`](plots/). The submitted ZIP leaves that folder out to stay under the 10 MB upload limit, so if they don't display, they are on Google Drive: [E7 plots](https://drive.google.com/drive/folders/1WRpEW0m79KqvwXq7oUD3EOUpLcXG2gS9).
+
 ## 1. Question
 What is the largest Pythia model we can train on 24 GB GPUs when every technique is combined: mixed precision, full checkpointing, sharding (DDP → ZeRO-1 → FSDP grad-op → FSDP full) and CPU offload? What sets each configuration's limit, and what does the largest model cost in throughput?
 

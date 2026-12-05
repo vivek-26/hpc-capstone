@@ -6,6 +6,8 @@
 > afterwards (§7.2); `results/` shows the refined model, §6 gives the as-run prediction in
 > parentheses where it differs.
 
+> Figures: the images in this README are in [`plots/`](plots/). The submitted ZIP leaves that folder out to stay under the 10 MB upload limit, so if they don't display, they are on Google Drive: [E5 plots](https://drive.google.com/drive/folders/1NyQ9o0qzKNXK7by1g-iQM0fJQt9D-Kr3).
+
 ## 1. Question
 How does per-GPU memory fall with sharding, what does the extra communication cost, and how does training scale with GPU count?
 

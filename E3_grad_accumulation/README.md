@@ -2,6 +2,8 @@
 
 > Status: **done** (23 Nov 2026, pod `myx9c5tr4hxhea`, 1× RTX 4090, Intel Xeon Gold 6133 host). Sections 6–8 drafted from `results/` and `plots/`.
 
+> Figures: the images in this README are in [`plots/`](plots/). The submitted ZIP leaves that folder out to stay under the 10 MB upload limit, so if they don't display, they are on Google Drive: [E3 plots](https://drive.google.com/drive/folders/1CUSvcpJywFkVa9ipD9uF0U6i1hkeINLp).
+
 ## 1. Question
 Does gradient accumulation give large batches for free? How do memory and throughput change when the same global batch is split differently?
 

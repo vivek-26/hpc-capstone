@@ -9,8 +9,8 @@ HPC Capstone Project, IIT Bombay ePGD. Author: Vivek Kumar (EO ID x2vik929). MIT
 |---|---|
 | Report (PDF) | [`report/main.pdf`](report/main.pdf), built from [`report/main.typ`](report/main.typ) |
 | Presentation | [Google Slides](https://docs.google.com/presentation/d/1y_Y87azDL4LIQ9al8In3rv_nmQjQW_u9YXljpf2qsuw/edit?usp=drive_link) (6 Dec 2026) |
-| Raw profiler traces (5.2 GB) | [Google Drive](https://drive.google.com/drive/folders/1qGTZ8O2--1FvIJuc0sVntmS5SuLKcZgG), one folder per experiment |
-| Submitted version | git tag `v1.0-submission` |
+| Supplementary files (5.2 GB) | [Google Drive](https://drive.google.com/drive/folders/1qGTZ8O2--1FvIJuc0sVntmS5SuLKcZgG): raw profiler traces (one folder per experiment), [experiment plots](https://drive.google.com/drive/folders/15o8h1lfbQmISxbE-2_ORxTHerf_7ewvx), [report fonts](https://drive.google.com/drive/folders/18TfPE3O0rhvzaXnPQa1QEbU29JA1fsUE) |
+| Submitted version | git tag `v1.0-submission`. The submitted ZIP leaves out `E*/plots/` and `report/fonts/` to stay under the 10 MB upload limit; both are in the repository and in the supplementary files on Google Drive. |
 | GPU time used | about $26 of on-demand Runpod time, 21–24 Nov 2026 |
 
 ---
@@ -393,7 +393,7 @@ common/                 the shared harness: every experiment measures the same w
   data.py, prepare_data.py   deterministic batches from a uint16 memmap; one-off tokenisation
 E0_baseline/ ... E7_max_model/   one folder per experiment (see below)
 hardware/<pod-type>/<pod-id>/    specs, topology, calibration, collective bandwidth of every pod
-report/                 the report: main.typ + sections/*.typ (Typst), template.typ, refs.bib, fonts/,
+report/                 the report: main.typ + sections/*.typ (Typst), template.typ, refs.bib, fonts/ (also on Drive),
                         build.sh, build_figures.py (cross-experiment figures -> figures/), main.pdf
 scripts/                push/pull code and results, sync to the volume, stop the pod, capture hardware,
                         pod_env.sh (loads the pod environment), check_bnb.py, bench_optimizer.py
@@ -415,7 +415,7 @@ pyproject.toml, uv.lock local environment (uv); requirements-pod.txt: pinned pac
 | `results/*.json` | one file per run (see below); `results/*.md` are the generated tables (`summary.md` first) |
 | `results/logs/` | each run's resolved config and `nvidia-smi` samples; `probes/` for boundary searches; `profiling/`, `nsys/` for evidence runs |
 | `profiles/` | small summaries of traces and snapshots (raw files gitignored, on Google Drive) |
-| `plots/` | every figure the README and report use |
+| `plots/` | every figure the README and report use (copy on [Google Drive](https://drive.google.com/drive/folders/15o8h1lfbQmISxbE-2_ORxTHerf_7ewvx)) |
 
 **A result JSON** (e.g. [`E0_baseline/results/pythia-1b.json`](E0_baseline/results/pythia-1b.json)) holds:
 `config` (every RunConfig field), `status` (`ok` / `oom` / ...), `timing` (median, IQR, CV of step time),
@@ -558,6 +558,7 @@ its host-memory limit (extrapolated at about 50B parameters on 1 TB); tensor or 
 | How a step is timed and memory measured | [`common/train.py`](common/train.py), [`common/metrics.py`](common/metrics.py) |
 | What a pod looked like | `hardware/<pod-type>/<pod-id>/` ([format](hardware/README.md)) |
 | Profiling summaries / raw traces | `E*/profiles/` / [Google Drive](https://drive.google.com/drive/folders/1qGTZ8O2--1FvIJuc0sVntmS5SuLKcZgG) |
+| Every experiment figure / the report fonts | `E*/plots/`, `report/fonts/` / Google Drive: [plots](https://drive.google.com/drive/folders/15o8h1lfbQmISxbE-2_ORxTHerf_7ewvx), [fonts](https://drive.google.com/drive/folders/18TfPE3O0rhvzaXnPQa1QEbU29JA1fsUE) |
 
 ---
 

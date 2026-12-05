@@ -2,6 +2,8 @@
 
 > Status: **run 22 Nov 2026** on pod `i59ofmlojollar` (1× RTX 4090, Secure Cloud). All 27 runs ok. Sections 6–8 drafted.
 
+> Figures: the images in this README are in [`plots/`](plots/). The submitted ZIP leaves that folder out to stay under the 10 MB upload limit, so if they don't display, they are on Google Drive: [E1 plots](https://drive.google.com/drive/folders/10Try902Z6Mg1V4RhV22wlYs49o4g4bd8).
+
 ## 1. Question
 What does each precision mode save in memory, what does it cost or gain in throughput, and does it still train like FP32?
 

@@ -2,6 +2,8 @@
 
 > Status: **done** (22 Nov 2026, pod `dngym7fiq7xme8`). Sections 6–8 drafted from `results/` and `plots/`.
 
+> Figures: the images in this README are in [`plots/`](plots/). The submitted ZIP leaves that folder out to stay under the 10 MB upload limit, so if they don't display, they are on Google Drive: [E2 plots](https://drive.google.com/drive/folders/120mVkdz4SnXGdL_fd0b0MhfThoi4svER).
+
 ## 1. Question
 How much memory does recomputation buy, at what throughput cost, and does the freed memory turn into throughput?
 

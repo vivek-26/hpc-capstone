@@ -2,6 +2,8 @@
 
 > Status: **run 21 Nov 2026** on pod `d55fcxr8rggur9` (1× RTX 4090, Secure Cloud, Intel Xeon Gold 6133 host). Sections 6–8 drafted from `results/` and `plots/`; numbers come from those files.
 
+> Figures: the images in this README are in [`plots/`](plots/). The submitted ZIP leaves that folder out to stay under the 10 MB upload limit, so if they don't display, they are on Google Drive: [E0 plots](https://drive.google.com/drive/folders/1xSyFV7UczmxIUqcIyokDjcSJqRo2wevo).
+
 ## 1. Question
 Where does memory go when training naively (FP32 weights, FP32 AdamW), and where is the out-of-memory wall on a 24 GB GPU?
 

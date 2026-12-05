@@ -2,6 +2,8 @@
 
 > Status: **done** (23 Nov 2026, pod `iiyefr7o4b33eg`, 1× RTX 4090, AMD Ryzen Threadripper 7960X host, EU-RO-1). Sections 2–5 were written before the run (23 Nov); sections 6–8 drafted from `results/` and `plots/`.
 
+> Figures: the images in this README are in [`plots/`](plots/). The submitted ZIP leaves that folder out to stay under the 10 MB upload limit, so if they don't display, they are on Google Drive: [E4 plots](https://drive.google.com/drive/folders/1psXdrsfK6U4smNrdFUU8E0Vee2XfoqDi).
+
 ## 1. Question
 What is the largest model one 24 GB GPU can train ("max trainable size: before → after"), and which combination of techniques gives the best throughput at each memory budget?
 

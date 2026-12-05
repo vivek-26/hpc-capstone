@@ -5,6 +5,8 @@
 > prediction as written before the session (prepared the same morning); §6–8 are the results.
 > The 4090 side of every comparison is E5 (pod `hu58t50afe96u7`, 24 Nov).
 
+> Figures: the images in this README are in [`plots/`](plots/). The submitted ZIP leaves that folder out to stay under the 10 MB upload limit, so if they don't display, they are on Google Drive: [E6 plots](https://drive.google.com/drive/folders/1cSBpdJSA4qRxdht7ZMr2jyes0v2TRHL-).
+
 ## 1. Question
 E5 found that on RTX 4090s, which have no P2P and send traffic through host memory, every multi-GPU
 configuration is slower than one GPU. Does the *same* sharded job (same configurations, same code, same
